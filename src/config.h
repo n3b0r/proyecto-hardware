@@ -28,6 +28,7 @@
 	#define RT_FIFO_TEST
 	#define SVC_GE_TEST
 	#define SVC_ALARMA_TEST
+	#define RT_GE_TEST
 #endif
 
 #if (MODO_EJECUCION < MODO_TESTS) || (MODO_EJECUCION > MODO_BLINKS)
