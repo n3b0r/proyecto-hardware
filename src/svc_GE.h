@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include "rt_evento_t.h"
  
-//#define SVC_GE_TEST      // descomentar para compilar el test
+#include "config.h"      // activa SVC_GE_TEST en MODO_TESTS
  
 #define rt_GE_MAX_SUSCRITOS  4u    /* tareas suscritas como maximo por evento */
  

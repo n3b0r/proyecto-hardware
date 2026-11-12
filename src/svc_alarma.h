@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include "rt_evento_t.h"
  
-//#define SVC_ALARMA_TEST   // descomentar para compilar el test
+#include "config.h"      // activa SVC_ALARMA_TEST en MODO_TESTS
  
 #define svc_ALARMAS_MAX        4u     // alarmas vivas a la vez
 #define SVC_ALARMA_PERIODO_MS  10u    // periodo de la activacion periodica hardware, lo elegimos nosotros segun convenga

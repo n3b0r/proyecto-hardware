@@ -497,6 +497,51 @@
               <FilePath>..\..\src\svc_diagnostico.h</FilePath>
             </File>
             <File>
+              <FileName>config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\config.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_tests.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\app_tests.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_tests.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\app_tests.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_juego.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\app_juego.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_juego.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\app_juego.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_p5.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\app_p5.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_p5.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\app_p5.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_blinks.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\app_blinks.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_blinks.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\app_blinks.h</FilePath>
+            </File>
+            <File>
               <FileName>drv_consumo.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\drv_consumo.h</FilePath>

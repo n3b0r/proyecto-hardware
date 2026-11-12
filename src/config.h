@@ -1,0 +1,37 @@
+/* *****************************************************************************
+ * Configuracion de compilacion del proyecto (comun a LPC2105 y nRF52840).
+ *
+ * MODO_EJECUCION elige que programa se compila y lanza desde main:
+ *   MODO_TESTS  -> pasa los tests automaticos de todos los modulos
+ *   MODO_JUEGO  -> Bit Counter-Strike (practica 4)
+ *   MODO_P5     -> practica 5
+ *   MODO_BLINKS -> las versiones de parpadeo de las practicas 2, 3 y 4
+ *
+ * En MODO_TESTS se activan aqui los XXX_TEST de cada modulo, que habilitan
+ * sus funciones de test y su comportamiento de prueba (p.e. rt_FIFO no se
+ * bloquea en overflow). En el resto de modos no se compila nada de test.
+ */
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define MODO_TESTS   1
+#define MODO_JUEGO   2
+#define MODO_P5      3
+#define MODO_BLINKS  4
+
+#define MODO_EJECUCION  MODO_TESTS     // <- modo a compilar
+
+#define BLINK_VERSION   4              // version de blink en MODO_BLINKS (1..4)
+
+#if MODO_EJECUCION == MODO_TESTS
+	#define SVC_DIAGNOSTICO_TEST
+	#define RT_FIFO_TEST
+	//#define SVC_GE_TEST                // activar cuando este hecho el modulo
+	//#define SVC_ALARMA_TEST            // activar cuando este hecho el modulo
+#endif
+
+#if (MODO_EJECUCION < MODO_TESTS) || (MODO_EJECUCION > MODO_BLINKS)
+	#error "MODO_EJECUCION no valido"
+#endif
+
+#endif

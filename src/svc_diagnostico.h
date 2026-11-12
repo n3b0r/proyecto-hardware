@@ -18,7 +18,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define SVC_DIAGNOSTICO_TEST     // descomentar para compilar el test
+#include "config.h"      // activa SVC_DIAGNOSTICO_TEST en MODO_TESTS
 
 #define DIAG_CANALES_MAX  8u      // como maximo se usan los monitores que tenga la placa
 

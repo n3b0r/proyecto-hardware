@@ -1,9 +1,9 @@
 /* ******************
  * Cola de eventos FIFO circular de 32 posiciones.
  *
- * TEST AUTOMATICO: descomentar la linea de RT_FIFO_TEST para compilar el test.
- * En ese modo el overflow no bloquea (se anota y se sale) y main ejecuta
- * rt_FIFO_test() en lugar del parpadeo. Para entregar, dejarla comentada.
+ * TEST AUTOMATICO: RT_FIFO_TEST se activa desde config.h en MODO_TESTS.
+ * En ese modo el overflow no bloquea (se anota y se sale) y app_tests
+ * ejecuta rt_FIFO_test().
  */
 
 #ifndef RT_FIFO_H
@@ -14,7 +14,7 @@
 #include "rt_evento_t.h"
 #include "drv_tiempo.h"     /* Tiempo_us_t */
 
-//#define RT_FIFO_TEST 
+#include "config.h"      // activa RT_FIFO_TEST en MODO_TESTS
 
 /**
  * Vacia la cola y las estadisticas.
