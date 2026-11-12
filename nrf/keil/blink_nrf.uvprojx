@@ -503,6 +503,26 @@
               <FilePath>..\..\src\rt_GE.h</FilePath>
             </File>
             <File>
+              <FileName>drv_botones.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_botones.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_botones_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_botones_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_botones.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\drv_botones.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_ext_int.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_ext_int.h</FilePath>
+            </File>
+            <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\config.h</FilePath>
@@ -581,6 +601,11 @@
               <FileName>hal_gpio_nrf.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src_nrf\hal_gpio_nrf.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_ext_int_nrf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_nrf\hal_ext_int_nrf.c</FilePath>
             </File>
             <File>
               <FileName>hal_tiempo_nrf.c</FileName>

@@ -16,6 +16,7 @@
 #include "svc_GE.h"
 #include "svc_alarma.h"
 #include "rt_GE.h"
+#include "drv_botones.h"
 
 #define LED_TESTS_OK     1
 #define LED_TESTS_FALLO  2
@@ -27,6 +28,7 @@ static volatile uint32_t s_errores_fifo        = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_GE          = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_alarma      = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_rt_GE        = 0xFFFFFFFFu;
+static volatile uint32_t s_errores_botones      = 0xFFFFFFFFu;
 
 uint32_t app_tests_ejecutar(void){
 	uint32_t errores_totales;
@@ -36,9 +38,10 @@ uint32_t app_tests_ejecutar(void){
 	s_errores_GE          = svc_GE_test();
 	s_errores_alarma      = svc_alarma_test();
 	s_errores_rt_GE       = rt_GE_test();
+	s_errores_botones     = drv_botones_test();
 
 	errores_totales = s_errores_diagnostico | s_errores_fifo | s_errores_GE | s_errores_alarma |
-	                  s_errores_rt_GE;
+	                  s_errores_rt_GE | s_errores_botones;
 
 	if (errores_totales == 0){
 		(void)drv_led_establecer(LED_TESTS_OK, LED_ON);
