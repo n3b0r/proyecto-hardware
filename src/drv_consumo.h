@@ -22,7 +22,8 @@ void drv_consumo_esperar(void);
 
 /**
  * Modo dormir (power-down / system off): para tambien los perifericos.
- * Solo se sale con una interrupcion externa (botones).
+ * Solo se sale con un boton (interrupcion externa) y el sistema se
+ * reinicia, asi que no retorna.
  */
 void drv_consumo_dormir(void);
 

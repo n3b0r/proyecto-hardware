@@ -4,6 +4,8 @@
  *   - blink_v2: retardo por temporizador (espera activa hasta deadline)
  *   - blink_v3: activacion periodica por RSI y CPU en espera
  *   - blink_v4: runtime basico con cola de eventos
+ *   - blink_v3_bis: runtime completo; tras 10 palpitaciones duerme y un
+ *     boton lo despierta (el sistema se reinicia)
  * Se compilan todas y se elige en ejecucion con app_blinks_ejecutar().
  */
 #include <stdint.h>
@@ -15,10 +17,16 @@
 #include "drv_consumo.h"
 #include "rt_evento_t.h"
 #include "rt_fifo.h"
+#include "rt_GE.h"
+#include "svc_GE.h"
+#include "svc_alarma.h"
+#include "drv_botones.h"
 
 /* Constante de retardo en milisegundos */
 #define RETARDO_MS        500u    /* medio segundo */
 #define ev_T_PERIODICO_V4 1u      /* evento del blink 4 */
+#define PALPITACIONES_ANTES_DE_DORMIR  10u   /* blink_v3_bis */
+#define PRIORIDAD_PALPITAR             1u
 
 /* *****************************************************************************
  * BLINK v1: parpadeo de un LED conmutando on/off.
@@ -101,6 +109,58 @@ static void blink_v4(LED_id_t id) {
 }
 
 /* *****************************************************************************
+ * BLINK v3 bis: parpadeo con el runtime completo (rt_GE, alarmas y botones).
+ * Una alarma periodica cada RETARDO_MS conmuta el LED. Tras
+ * PALPITACIONES_ANTES_DE_DORMIR palpitaciones (encendido + apagado) apaga
+ * todos los LEDs y duerme. Un boton lo despierta y la ejecucion se reinicia.
+ * Entre activaciones la CPU espera (lanzador de rt_GE).
+ */
+static LED_id_t s_led_bis = 1;
+static EVENTO_T s_ev_palpitar = ev_VOID;
+static uint32_t s_conmutaciones = 0;
+
+/* Apaga todos los LEDs (drv_led_establecer devuelve 0 al pasarse del ultimo) */
+static void apagar_leds(void){
+	LED_id_t id = 1;
+	while (drv_led_establecer(id, LED_OFF)) id++;
+}
+
+/* Tarea suscrita a la alarma periodica del blink */
+static void palpitar(EVENTO_T ID_evento, uint32_t auxData){
+	(void)ID_evento; (void)auxData;
+
+	(void)drv_led_conmutar(s_led_bis);
+	s_conmutaciones++;
+	if (s_conmutaciones >= 2u * PALPITACIONES_ANTES_DE_DORMIR){
+		svc_alarma_activar(0, s_ev_palpitar, 0);     /* cancelar el parpadeo */
+		apagar_leds();
+		drv_consumo_dormir();                       /* no retorna */
+	}
+}
+
+static void blink_v3_bis(LED_id_t id){
+	EVENTO_T ev_pulsar;
+
+	s_led_bis = id;
+	s_conmutaciones = 0;
+
+	rt_GE_iniciar(apagar_leds);
+
+	/* Botones: despiertan al sistema y cuentan como actividad del usuario */
+	ev_pulsar = svc_GE_reservar_ID();
+	(void)drv_botones_iniciar(rt_FIFO_encolar, ev_pulsar);
+	(void)rt_GE_registrar_evento_usuario(ev_pulsar);
+
+	s_ev_palpitar = svc_GE_reservar_ID();
+	(void)svc_GE_suscribir(s_ev_palpitar, PRIORIDAD_PALPITAR, palpitar);
+
+	(void)drv_led_establecer(id, LED_ON);
+	svc_alarma_activar(svc_alarma_codificar(true, RETARDO_MS, 0), s_ev_palpitar, 0);
+
+	rt_GE_lanzador();                               /* no retorna */
+}
+
+/* *****************************************************************************
  * Lanza la version pedida. Cada blink usa un LED distinto (el de su numero).
  */
 void app_blinks_ejecutar(uint32_t version){
@@ -109,6 +169,7 @@ void app_blinks_ejecutar(uint32_t version){
 		case 2: blink_v2((LED_id_t)2); break;
 		case 3: blink_v3((LED_id_t)3); break;
 		case 4: blink_v4((LED_id_t)4); break;
+		case 5: blink_v3_bis((LED_id_t)3); break;   /* v3 bis, en el LED 3 */
 		default: break;              /* version inexistente: no hace nada */
 	}
 }

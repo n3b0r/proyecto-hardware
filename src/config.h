@@ -21,7 +21,7 @@
 
 #define MODO_EJECUCION  MODO_TESTS     // <- modo a compilar
 
-#define BLINK_VERSION   4              // version de blink en MODO_BLINKS (1..4)
+#define BLINK_VERSION   4              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis)
 
 #if MODO_EJECUCION == MODO_TESTS
 	#define SVC_DIAGNOSTICO_TEST
