@@ -1,0 +1,140 @@
+Dependencies for Project 'blink_nrf', Target 'nRF': (DO NOT MODIFY !)
+F (..\..\src\main.c)(0x6AF5E586)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+I (..\..\src\hal_gpio.h)(0x6AF44E30)
+I (..\..\src\drv_leds.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stddef.h)(0x599F2F9C)
+I (..\..\src\drv_tiempo.h)(0x6AF44E30)
+I (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)
+I (..\..\src\drv_consumo.h)(0x6AF5E566)
+I (..\..\src\rt_evento_t.h)(0x6AF49B1A)
+I (..\..\src\rt_fifo.h)(0x6AF5E559)
+F (..\..\src\drv_leds.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\drv_leds.o --omf_browse .\objects\drv_leds.crf --depend .\objects\drv_leds.d)
+I (..\..\src\hal_gpio.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (..\..\src\drv_leds.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stddef.h)(0x599F2F9C)
+I (..\..\src\board.h)(0x6AF44E30)
+I (../src_nrf/board_nrf52840dk.h)(0x6AF44E30)
+F (..\..\src\drv_leds.h)(0x6AF44E30)()
+F (..\..\src\drv_tiempo.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\drv_tiempo.o --omf_browse .\objects\drv_tiempo.crf --depend .\objects\drv_tiempo.d)
+I (..\..\src\drv_tiempo.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+I (..\..\src\hal_tiempo.h)(0x6AF44E30)
+F (..\..\src\drv_tiempo.h)(0x6AF44E30)()
+F (..\..\src\hal_gpio.h)(0x6AF44E30)()
+F (..\..\src\hal_tiempo.h)(0x6AF44E30)()
+F (..\..\src\board.h)(0x6AF44E30)()
+F (..\..\src\drv_consumo.c)(0x6AF5E566)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\drv_consumo.o --omf_browse .\objects\drv_consumo.crf --depend .\objects\drv_consumo.d)
+I (..\..\src\drv_consumo.h)(0x6AF5E566)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (..\..\src\hal_consumo.h)(0x6AF44E30)
+I (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+F (..\..\src\drv_monitor.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\drv_monitor.o --omf_browse .\objects\drv_monitor.crf --depend .\objects\drv_monitor.d)
+I (..\..\src\drv_monitor.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (..\..\src\hal_gpio.h)(0x6AF44E30)
+I (..\..\src\board.h)(0x6AF44E30)
+I (../src_nrf/board_nrf52840dk.h)(0x6AF44E30)
+F (..\..\src\rt_fifo.c)(0x6AF5E55E)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\rt_fifo.o --omf_browse .\objects\rt_fifo.crf --depend .\objects\rt_fifo.d)
+I (..\..\src\rt_fifo.h)(0x6AF5E559)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (..\..\src\rt_evento_t.h)(0x6AF49B1A)
+I (..\..\src\drv_tiempo.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+I (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)
+F (..\..\src\rt_fifo_test.c)(0x6AF5E55E)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\rt_fifo_test.o --omf_browse .\objects\rt_fifo_test.crf --depend .\objects\rt_fifo_test.d)
+I (..\..\src\rt_fifo.h)(0x6AF5E559)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (..\..\src\rt_evento_t.h)(0x6AF49B1A)
+I (..\..\src\drv_tiempo.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+F (..\..\src\svc_diagnostico.c)(0x6AF5E548)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\svc_diagnostico.o --omf_browse .\objects\svc_diagnostico.crf --depend .\objects\svc_diagnostico.d)
+I (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+I (..\..\src\drv_monitor.h)(0x6AF44E30)
+F (..\..\src\svc_diagnostico_test.c)(0x6AF5E552)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\svc_diagnostico_test.o --omf_browse .\objects\svc_diagnostico_test.crf --depend .\objects\svc_diagnostico_test.d)
+I (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+F (..\..\src\svc_diagnostico.h)(0x6AF5EB8F)()
+F (..\..\src\hal_consumo.h)(0x6AF44E30)()
+F (..\..\src\drv_consumo.h)(0x6AF5E566)()
+F (..\..\src\drv_monitor.h)(0x6AF44E30)()
+F (..\..\src\rt_evento_t.h)(0x6AF49B1A)()
+F (..\..\src\rt_fifo.h)(0x6AF5E559)()
+F (..\src_nrf\hal_gpio_nrf.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\hal_gpio_nrf.o --omf_browse .\objects\hal_gpio_nrf.crf --depend .\objects\hal_gpio_nrf.d)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\core_cm4.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_version.h)(0x5B1F92F4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5B589826)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\mpu_armv7.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840_bitfields.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf51_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\compiler_abstraction.h)(0x6197807A)
+I (../../src/hal_gpio.h)(0x6AF44E30)
+F (..\src_nrf\hal_tiempo_nrf.c)(0x6AF44E30)()
+F (..\src_nrf\board_nrf52840dk.h)(0x6AF44E30)()
+F (..\src_nrf\board_nrf52840_dongle.h)(0x6AF44E30)()
+F (..\src_nrf\hal_tiempo_nrf_v2.c)(0x6AF44E30)()
+F (..\src_nrf\hal_tiempo_nrf_v3.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\hal_tiempo_nrf_v3.o --omf_browse .\objects\hal_tiempo_nrf_v3.crf --depend .\objects\hal_tiempo_nrf_v3.d)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\core_cm4.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_version.h)(0x5B1F92F4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5B589826)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\mpu_armv7.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840_bitfields.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf51_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\compiler_abstraction.h)(0x6197807A)
+I (../../src/hal_tiempo.h)(0x6AF44E30)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+F (..\src_nrf\hal_consumo_nrf.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\hal_consumo_nrf.o --omf_browse .\objects\hal_consumo_nrf.crf --depend .\objects\hal_consumo_nrf.d)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\core_cm4.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_version.h)(0x5B1F92F4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5B589826)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\mpu_armv7.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840_bitfields.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf51_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\compiler_abstraction.h)(0x6197807A)
+I (../../src/hal_consumo.h)(0x6AF44E30)
+F (RTE\Device\nRF52840_xxAA\arm_startup_nrf52840.s)(0x6AF44E30)(--cpu Cortex-M4.fp --pd "__EVAL SETA 1" -g --apcs=interwork --pd "__MICROLIB SETA 1"-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include--pd "__UVISION_VERSION SETA 526" --pd "_RTE_ SETA 1" --pd "NRF52840_XXAA SETA 1"--list .\listings\arm_startup_nrf52840.lst --xref -o .\objects\arm_startup_nrf52840.o --depend .\objects\arm_startup_nrf52840.d)
+F (RTE\Device\nRF52840_xxAA\system_nrf52.c)(0x6AF44E30)(--c99 --gnu -c --cpu Cortex-M4.fp -D__EVAL -D__MICROLIB -g -O3 -Otime --apcs=interwork --split_sections -I ../src_nrf -I ../../src-I.\RTE\_nRF-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include-IC:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include-D__UVISION_VERSION="526" -D_RTE_ -DNRF52840_XXAA -DBOARD_PCA10056 -DNRF52840_XXAA -DCONFIG_GPIO_AS_PINRESET -DFLOAT_ABI_HARD -D__HEAP_SIZE="8192" -D__STACK_SIZE="8192"-o .\objects\system_nrf52.o --omf_browse .\objects\system_nrf52.crf --depend .\objects\system_nrf52.d)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x599F2F9E)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\core_cm4.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_version.h)(0x5B1F92F4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5B589826)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Core\Include\mpu_armv7.h)(0x5B61C4E4)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840_bitfields.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf51_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52_to_nrf52840.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\compiler_abstraction.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf_peripherals.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52840_peripherals.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\nrf52_erratas.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52.h)(0x6197807A)
+I (C:\Keil_v5\ARM\PACK\NordicSemiconductor\nRF_DeviceFamilyPack_NordicLicense\8.44.1\Device\Include\system_nrf52_approtect.h)(0x6197807A)
