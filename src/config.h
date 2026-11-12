@@ -26,7 +26,7 @@
 #if MODO_EJECUCION == MODO_TESTS
 	#define SVC_DIAGNOSTICO_TEST
 	#define RT_FIFO_TEST
-	//#define SVC_GE_TEST                // activar cuando este hecho el modulo
+	#define SVC_GE_TEST
 	//#define SVC_ALARMA_TEST            // activar cuando este hecho el modulo
 #endif
 

@@ -13,6 +13,7 @@
 #include "drv_leds.h"
 #include "svc_diagnostico.h"
 #include "rt_fifo.h"
+#include "svc_GE.h"
 
 #define LED_TESTS_OK     1
 #define LED_TESTS_FALLO  2
@@ -21,14 +22,16 @@
 
 static volatile uint32_t s_errores_diagnostico = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_fifo        = 0xFFFFFFFFu;
+static volatile uint32_t s_errores_GE          = 0xFFFFFFFFu;
 
 uint32_t app_tests_ejecutar(void){
 	uint32_t errores_totales;
 
 	s_errores_diagnostico = svc_DIAGNOSTICO_test();
 	s_errores_fifo        = rt_FIFO_test();
+	s_errores_GE          = svc_GE_test();
 
-	errores_totales = s_errores_diagnostico | s_errores_fifo;
+	errores_totales = s_errores_diagnostico | s_errores_fifo | s_errores_GE;
 
 	if (errores_totales == 0){
 		(void)drv_led_establecer(LED_TESTS_OK, LED_ON);

@@ -497,6 +497,21 @@
               <FilePath>..\..\src\svc_diagnostico.h</FilePath>
             </File>
             <File>
+              <FileName>svc_GE.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\svc_GE.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc_GE_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\svc_GE_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc_GE.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\svc_GE.h</FilePath>
+            </File>
+            <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\config.h</FilePath>

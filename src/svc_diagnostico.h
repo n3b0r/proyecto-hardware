@@ -31,20 +31,30 @@ typedef enum {
 	DIAG_ERR_CANAL_INVALIDO
 } ERR_T;
 
-// inicia drv_monitor y reserva el canal compartido de error
+/**
+ * Inicia drv_monitor (todos los monitores a 0) y reserva el canal 1 de error.
+ * Devuelve DIAG_ERR_NO_INICIADO si la placa no tiene monitores.
+ * Requiere hal_gpio_iniciar() antes.
+ */
 ERR_T svc_DIAGNOSTICO_iniciar(void);
 
-// reserva un canal libre, CANAL_INVALIDO si no quedan
+/**
+ * Reserva el siguiente canal libre (2, 3, ...) para el modulo que lo pide.
+ * Devuelve CANAL_INVALIDO si no quedan o el servicio no esta iniciado.
+ */
 CANAL_T svc_DIAGNOSTICO_reservar(void);
 
-// pone a 1 o a 0 un canal reservado
+/** Pone a 1 un canal reservado (su monitor a nivel alto). */
 ERR_T svc_DIAGNOSTICO_senyalar(CANAL_T canal);
+
+/** Pone a 0 un canal reservado. El canal de error, una vez marcado, no se limpia. */
 ERR_T svc_DIAGNOSTICO_limpiar(CANAL_T canal);
 
-// marca de forma permanente el canal compartido de error
+/** Marca de forma permanente el canal compartido de error (canal 1). */
 void svc_DIAGNOSTICO_error(void);
 
 #ifdef SVC_DIAGNOSTICO_TEST
+/** true si el canal esta reservado y a 1 (solo para el test). */
 bool svc_DIAGNOSTICO_esta_senyalado(CANAL_T canal);
 
 /** 0 si todo OK o mascara de bits con los chequeos fallidos (ver svc_diagnostico_test.c). */

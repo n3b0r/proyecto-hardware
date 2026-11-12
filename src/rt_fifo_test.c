@@ -10,6 +10,7 @@
  *   bit5 (32)  overflow NO detectado al encolar el evento 33
  *   bit6 (64)  la cola perdio/altero eventos al desbordar
  *   bit7 (128) fallo al reutilizar la cola tras extraer
+ *   bit8 (256) inicializar no borra la marca de overflow
  */
 #include "rt_fifo.h"
 
@@ -56,6 +57,10 @@ uint32_t rt_FIFO_test(void){
 	}
 	if (rt_FIFO_extraer(&id, &aux, &ts) != 1 || aux != 2000) errores |= 128;
 	if (rt_FIFO_extraer(&id, &aux, &ts) != 0)                errores |= 4;
+
+	/* Test 4: inicializar deja la cola vacia y sin overflow */
+	rt_FIFO_inicializar();
+	if (rt_FIFO_hubo_overflow() || rt_FIFO_extraer(&id, &aux, &ts) != 0) errores |= 256;
 
 	return errores;
 }

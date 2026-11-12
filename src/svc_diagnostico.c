@@ -17,6 +17,7 @@ static uint32_t s_siguiente_libre = 0;     // siguiente canal a reservar
 static uint32_t s_senyalados = 0;          // bit n a 1 si el canal n esta a 1
 static bool     s_error_marcado = false;
 
+/* true si el canal ya se ha repartido (incluido el de error) */
 static bool canal_reservado(CANAL_T canal){
 	return (canal != CANAL_INVALIDO) && (canal < s_siguiente_libre);
 }
