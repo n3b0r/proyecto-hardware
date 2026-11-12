@@ -512,6 +512,21 @@
               <FilePath>..\..\src\svc_GE.h</FilePath>
             </File>
             <File>
+              <FileName>svc_alarma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\svc_alarma.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc_alarma_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\svc_alarma_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc_alarma.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\svc_alarma.h</FilePath>
+            </File>
+            <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\config.h</FilePath>
