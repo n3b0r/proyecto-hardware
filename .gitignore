@@ -4,6 +4,4 @@ nrf/keil/Objects/*
 lpc/keil/Objects/*
 *.map
 *.uvopt
-*.uvproj
 *.uvgui.*
-
