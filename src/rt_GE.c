@@ -11,6 +11,7 @@
 #include "svc_alarma.h"
 #include "drv_consumo.h"
 #include "drv_tiempo.h"
+#include "drv_WDT.h"
 
 #define PRIORIDAD_INACTIVIDAD     0u     /* el evento de inactividad solo lo trata rt_GE */
 #define PRIORIDAD_EVENTO_USUARIO  255u   /* la ultima: la aplicacion trata antes el evento */
@@ -82,6 +83,7 @@ bool rt_GE_registrar_evento_usuario(EVENTO_T ev){
 
 void rt_GE_lanzador(void){
 	while (1){
+		drv_WDT_alimentar();
 		if (!tratar_un_evento()){
 			drv_consumo_esperar();
 		}
