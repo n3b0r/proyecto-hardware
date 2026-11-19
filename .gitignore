@@ -2,3 +2,8 @@
 blink.uvmpw.uvgui.*
 nrf/keil/Objetcs/*
 lpc/keil/Objetcs/*
+*.map
+*.uvopt
+*.uvproj
+*.uvgui.*
+
