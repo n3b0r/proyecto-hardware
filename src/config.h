@@ -21,7 +21,7 @@
 
 #define MODO_EJECUCION  MODO_BLINKS     // <- modo a compilar
 
-#define BLINK_VERSION   5              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis)
+#define BLINK_VERSION   5              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis, 6 = prueba WDT)
 
 #if MODO_EJECUCION == MODO_TESTS
 	#define SVC_DIAGNOSTICO_TEST

@@ -6,6 +6,8 @@
  *   - blink_v4: runtime basico con cola de eventos
  *   - blink_v3_bis: runtime completo; tras 10 palpitaciones duerme y un
  *     boton lo despierta (el sistema se reinicia)
+ *   - blink_wdt: prueba del watchdog; tras 5 palpitaciones provoca un
+ *     overflow de la cola, se queda bloqueado y el watchdog lo reinicia
  * Se compilan todas y se elige en ejecucion con app_blinks_ejecutar().
  */
 #include <stdint.h>
@@ -21,12 +23,16 @@
 #include "svc_GE.h"
 #include "svc_alarma.h"
 #include "drv_botones.h"
+#include "drv_WDT.h"
 
 /* Constante de retardo en milisegundos */
 #define RETARDO_MS        500u    /* medio segundo */
 #define ev_T_PERIODICO_V4 1u      /* evento del blink 4 */
 #define PALPITACIONES_ANTES_DE_DORMIR  10u   /* blink_v3_bis */
 #define PRIORIDAD_PALPITAR             1u
+#define PALPITACIONES_ANTES_DE_FALLAR  5u    /* blink_wdt */
+#define LED_AVISO_WDT                  4u    /* blink_wdt: encendido si reinicio el watchdog */
+#define EVENTOS_PARA_OVERFLOW          64u   /* mas que el tamanyo de la cola (32) */
 
 /* *****************************************************************************
  * BLINK v1: parpadeo de un LED conmutando on/off.
@@ -161,6 +167,52 @@ static void blink_v3_bis(LED_id_t id){
 }
 
 /* *****************************************************************************
+ * BLINK WDT: prueba del watchdog. Al arrancar enciende LED_AVISO_WDT si el
+ * reinicio anterior lo provoco el watchdog. Parpadea el LED con el runtime
+ * (que alimenta el watchdog en el lanzador) y tras
+ * PALPITACIONES_ANTES_DE_FALLAR palpitaciones llena la cola de eventos: el
+ * overflow marca el canal de error y se queda en su while(1). Como ya no se
+ * vuelve al lanzador, nadie alimenta el watchdog y a los rt_GE_TIMEOUT_WDT_S
+ * segundos reinicia el sistema.
+ */
+/* Encola eventos sin tratarlos hasta desbordar la cola: no retorna */
+static void provocar_bloqueo(void){
+	uint32_t i;
+	for (i = 0; i < EVENTOS_PARA_OVERFLOW; i++) rt_FIFO_encolar(s_ev_palpitar, i);
+}
+
+/* Tarea suscrita a la alarma periodica del blink */
+static void palpitar_hasta_fallar(EVENTO_T ID_evento, uint32_t auxData){
+	(void)ID_evento; (void)auxData;
+
+	(void)drv_led_conmutar(s_led_bis);
+	s_conmutaciones++;
+	if (s_conmutaciones >= 2u * PALPITACIONES_ANTES_DE_FALLAR){
+		svc_alarma_activar(0, s_ev_palpitar, 0);     /* cancelar el parpadeo */
+		provocar_bloqueo();
+	}
+}
+
+static void blink_wdt(LED_id_t id){
+	s_led_bis = id;
+	s_conmutaciones = 0;
+
+	if (drv_WDT_hubo_reinicio()){
+		(void)drv_led_establecer((LED_id_t)LED_AVISO_WDT, LED_ON);
+	}
+
+	rt_GE_iniciar(apagar_leds);
+
+	s_ev_palpitar = svc_GE_reservar_ID();
+	(void)svc_GE_suscribir(s_ev_palpitar, PRIORIDAD_PALPITAR, palpitar_hasta_fallar);
+
+	(void)drv_led_establecer(id, LED_ON);
+	svc_alarma_activar(svc_alarma_codificar(true, RETARDO_MS, 0), s_ev_palpitar, 0);
+
+	rt_GE_lanzador();                               /* no retorna */
+}
+
+/* *****************************************************************************
  * Lanza la version pedida. Cada blink usa un LED distinto (el de su numero).
  */
 void app_blinks_ejecutar(uint32_t version){
@@ -170,6 +222,7 @@ void app_blinks_ejecutar(uint32_t version){
 		case 3: blink_v3((LED_id_t)3); break;
 		case 4: blink_v4((LED_id_t)4); break;
 		case 5: blink_v3_bis((LED_id_t)3); break;   /* v3 bis, en el LED 3 */
+		case 6: blink_wdt((LED_id_t)3); break;      /* prueba del watchdog, en el LED 3 */
 		default: break;              /* version inexistente: no hace nada */
 	}
 }

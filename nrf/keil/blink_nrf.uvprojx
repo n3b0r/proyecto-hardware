@@ -523,6 +523,26 @@
               <FilePath>..\..\src\hal_ext_int.h</FilePath>
             </File>
             <File>
+              <FileName>drv_WDT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_WDT.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_WDT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\drv_WDT.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_WDT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_WDT.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_sc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_sc.h</FilePath>
+            </File>
+            <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\config.h</FilePath>
@@ -606,6 +626,16 @@
               <FileName>hal_ext_int_nrf.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src_nrf\hal_ext_int_nrf.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_WDT_nrf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_nrf\hal_WDT_nrf.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_sc_nrf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_nrf\hal_sc_nrf.c</FilePath>
             </File>
             <File>
               <FileName>hal_tiempo_nrf.c</FileName>

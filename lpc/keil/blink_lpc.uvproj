@@ -562,6 +562,26 @@
               <FilePath>..\..\src\hal_ext_int.h</FilePath>
             </File>
             <File>
+              <FileName>drv_WDT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_WDT.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_WDT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\drv_WDT.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_WDT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_WDT.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_sc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_sc.h</FilePath>
+            </File>
+            <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\config.h</FilePath>
@@ -650,6 +670,16 @@
               <FileName>hal_ext_int_lpc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src_lpc\hal_ext_int_lpc.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_WDT_lpc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_lpc\hal_WDT_lpc.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_sc_lpc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_lpc\hal_sc_lpc.c</FilePath>
             </File>
             <File>
               <FileName>hal_tiempo_lpc.c</FileName>

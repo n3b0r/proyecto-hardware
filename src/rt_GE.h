@@ -22,6 +22,7 @@
 #include "config.h"      // activa RT_GE_TEST en MODO_TESTS
 
 #define rt_GE_TIMEOUT_INACTIVIDAD_MS  20000u   // sin eventos de usuario -> dormir
+#define rt_GE_TIMEOUT_WDT_S              1u    // sin volver al bucle principal -> reinicio
 
 /** Funcion de la aplicacion que deja el sistema listo para dormir (p.e. apagar LEDs). */
 typedef void (*rt_GE_f_antes_de_dormir_t)(void);
@@ -43,8 +44,11 @@ void rt_GE_iniciar(rt_GE_f_antes_de_dormir_t f_antes_de_dormir);
 bool rt_GE_registrar_evento_usuario(EVENTO_T ev);
 
 /**
- * Bucle principal del runtime. No retorna: trata los eventos de la cola en
- * orden y, cuando no queda ninguno, pone la CPU en espera.
+ * Bucle principal del runtime. No retorna: arranca el watchdog, y en cada
+ * vuelta lo alimenta, trata los eventos de la cola en orden y, cuando no
+ * queda ninguno, pone la CPU en espera. La activacion periodica de las
+ * alarmas despierta a la CPU cada SVC_ALARMA_PERIODO_MS, muy por debajo del
+ * tiempo del watchdog.
  */
 void rt_GE_lanzador(void);
 

@@ -82,6 +82,7 @@ bool rt_GE_registrar_evento_usuario(EVENTO_T ev){
 }
 
 void rt_GE_lanzador(void){
+	drv_WDT_iniciar(rt_GE_TIMEOUT_WDT_S);
 	while (1){
 		drv_WDT_alimentar();
 		if (!tratar_un_evento()){
