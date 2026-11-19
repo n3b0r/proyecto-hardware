@@ -1,7 +1,7 @@
 .DS_Store
 blink.uvmpw.uvgui.*
-nrf/keil/Objetcs/*
-lpc/keil/Objetcs/*
+nrf/keil/Objects/*
+lpc/keil/Objects/*
 *.map
 *.uvopt
 *.uvproj
