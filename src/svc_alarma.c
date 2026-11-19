@@ -6,8 +6,9 @@
  * periodica; las periodicas guardan tambien su periodo para recargarse.
  *
  * Al vencer una alarma se llama a cb_a_llamar desde el programa (no desde una
- * RSI). Si es rt_FIFO_encolar, puede coincidir con una RSI que tambien encola:
- * es una de las carreras que se resuelven en el paso 7.
+ * RSI). Si es rt_FIFO_encolar, puede coincidir con una RSI que tambien encola;
+ * esa carrera la resuelve la propia cola con su seccion critica. La tabla de
+ * alarmas solo se usa desde el programa, asi que no necesita protegerse.
  */
 #include "svc_alarma.h"
 #include "svc_GE.h"
