@@ -1,2 +1,4 @@
 .DS_Store
 blink.uvmpw.uvgui.*
+nrf/keil/Objetcs/*
+lpc/keil/Objetcs/*
