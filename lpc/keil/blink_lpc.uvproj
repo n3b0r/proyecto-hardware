@@ -587,6 +587,11 @@
               <FilePath>..\..\src\drv_sc.c</FilePath>
             </File>
             <File>
+              <FileName>drv_sc_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_sc_test.c</FilePath>
+            </File>
+            <File>
               <FileName>drv_sc.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\src\drv_sc.h</FilePath>

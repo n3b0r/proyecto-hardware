@@ -22,7 +22,10 @@
 #include "config.h"      // activa RT_GE_TEST en MODO_TESTS
 
 #define rt_GE_TIMEOUT_INACTIVIDAD_MS  20000u   // sin eventos de usuario -> dormir
-#define rt_GE_TIMEOUT_WDT_S              1u    // sin volver al bucle principal -> reinicio
+#define rt_GE_TIMEOUT_WDT_S              5u    // sin volver al bucle principal -> reinicio
+                                                // Mayor que lo que tarda Keil en grabar la flash del nRF:
+                                                // un reinicio por software no para el WDT, y si salta a
+                                                // mitad de la grabacion la deja a medias.
 
 /** Funcion de la aplicacion que deja el sistema listo para dormir (p.e. apagar LEDs). */
 typedef void (*rt_GE_f_antes_de_dormir_t)(void);

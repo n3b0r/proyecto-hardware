@@ -13,7 +13,8 @@
 /** Configura el tiempo maximo sin alimentar (en segundos) y arranca el watchdog. */
 void hal_WDT_iniciar(uint32_t sec);
 
-/** Alimenta el watchdog: vuelve a empezar la cuenta. */
+/** Alimenta el watchdog: vuelve a empezar la cuenta. Llamar sin poder ser
+ *  interrumpido (en el LPC las dos escrituras deben ir seguidas). */
 void hal_WDT_feed(void);
 
 /** true si el ultimo reinicio lo provoco el watchdog. Borra la marca. */

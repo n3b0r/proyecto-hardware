@@ -30,6 +30,7 @@
 	#define SVC_ALARMA_TEST
 	#define RT_GE_TEST
 	#define DRV_BOTONES_TEST
+	#define DRV_SC_TEST
 #endif
 
 #if (MODO_EJECUCION < MODO_TESTS) || (MODO_EJECUCION > MODO_BLINKS)

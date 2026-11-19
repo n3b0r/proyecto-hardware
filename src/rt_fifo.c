@@ -67,16 +67,15 @@ void rt_FIFO_inicializar(void){
 void rt_FIFO_encolar(uint32_t ID_evento, uint32_t auxData){
 	Tiempo_us_t TS;
 	uint32_t    pos;
-	uint32_t    estado_irq;
 
 	if (ID_evento == ev_VOID || ID_evento >= EVENT_TYPES) return;
 
 	TS = drv_tiempo_actual_us();
 
 	/* Seccion critica: reservar la posicion y contar el evento */
-	estado_irq = drv_sc_entrar();
+	drv_sc_entrar();
 	if (s_pendientes >= FIFO_TAMANO){
-		drv_sc_salir(estado_irq);
+		drv_sc_salir();
 		overflow();
 		return;                       /* solo se llega aqui en los tests */
 	}
@@ -85,7 +84,7 @@ void rt_FIFO_encolar(uint32_t ID_evento, uint32_t auxData){
 	s_pendientes++;
 	s_estadisticas[ID_evento]++;
 	s_estadisticas[ev_VOID]++;
-	drv_sc_salir(estado_irq);
+	drv_sc_salir();
 
 	/* La posicion ya es de este encolar: se rellena fuera de la seccion critica */
 	s_cola[pos].ID_EVENTO = (EVENTO_T)ID_evento;
@@ -95,7 +94,6 @@ void rt_FIFO_encolar(uint32_t ID_evento, uint32_t auxData){
 
 uint8_t rt_FIFO_extraer(EVENTO_T *ID_evento, uint32_t *auxData, Tiempo_us_t *TS){
 	uint32_t pendientes;
-	uint32_t estado_irq;
 
 	if (s_pendientes == 0){           /* una RSI solo puede aumentarlo */
 		return 0;
@@ -107,10 +105,10 @@ uint8_t rt_FIFO_extraer(EVENTO_T *ID_evento, uint32_t *auxData, Tiempo_us_t *TS)
 	s_lectura = (s_lectura + 1u) % FIFO_TAMANO;
 
 	/* Seccion critica: solo la resta del contador compartido */
-	estado_irq = drv_sc_entrar();
+	drv_sc_entrar();
 	pendientes = s_pendientes;
 	s_pendientes = pendientes - 1u;
-	drv_sc_salir(estado_irq);
+	drv_sc_salir();
 
 	return (uint8_t)pendientes;
 }
