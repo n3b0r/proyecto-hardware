@@ -11,31 +11,27 @@
  * Se envia con las IRQ deshabilitadas: una interrupcion en mitad de un pulso
  * lo alargaria y un 0 se leeria como 1. Lo que llegue mientras tanto queda
  * pendiente y se atiende al terminar.
+ *
+ * IMPORTANTE: este HAL solo funciona compilado con -O3 con o-time.
+ * El pulso corto (bit 0) debe durar como mucho ~0,55 us. Con -O3, la propia
+ * llamada a hal_gpio_escribir ya tarda ~0,4 us (por eso ESPERA_T0H no lleva
+ * NOPs). Con -O0 la llamada tarda ~0,7 us: todos los bits se leen como 1 y
+ * la tira sale toda blanca, y no se puede arreglar con NOPs (solo alargan).
+ * Con -O0 se puede depurar el resto del sistema, pero no la tira.
  */
 #include "nrf.h"
 #include "hal_ws2812.h"
 #include "hal_sc.h"
 
-//la macro __OPTIMISE_LEVEL la define el compilador solo
-#if defined(__OPTIMISE_LEVEL) && (__OPTIMISE_LEVEL == 0)
-	// -O0: las llamadas tardan mas, se ponen menos NOPs
-	#define ESPERA_T0H()                          /* 0 NOPs: la llamada ya tarda ~25 ciclos */
-	#define ESPERA_T1H()   NOP16 NOP8             /* 24 NOPs */
-	#define ESPERA_T0L()   NOP16                  /* 16 NOPs */
-	#define ESPERA_T1L()                          /* 0 NOPs */
-#else
-	// -O3
-	#define ESPERA_T0H()   NOP8 NOP4              /* 12 NOPs */
-	#define ESPERA_T1H()   NOP16 NOP16 NOP8       /* 40 NOPs */
-	#define ESPERA_T0L()   NOP16 NOP16            /* 32 NOPs */
-	#define ESPERA_T1L()   NOP4                   /*  4 NOPs */
-#endif
+#define NOP4    __NOP(); __NOP(); __NOP(); __NOP();
+#define NOP8    NOP4 NOP4
+#define NOP16   NOP8 NOP8
 
-/* Retardos extra, ademas de lo que tarda hal_gpio_escribir (calibrar con -O3) */
-#define ESPERA_T0H()   NOP8 NOP4                 /* alto de un 0: ~12 ciclos */
-#define ESPERA_T1H()   NOP16 NOP16 NOP8          /* alto de un 1: ~40 ciclos */
-#define ESPERA_T0L()   NOP16 NOP16               /* bajo de un 0: ~32 ciclos */
-#define ESPERA_T1L()   NOP4                      /* bajo de un 1: ~4 ciclos  */
+#define ESPERA_T0H()             /* 12 NOPs */
+#define ESPERA_T1H()   NOP16 NOP8       /* 40 NOPs */
+#define ESPERA_T0L()   NOP16 NOP16            /* 32 NOPs */
+#define ESPERA_T1L()   NOP4                   /*  4 NOPs */
+
 
 #define VUELTAS_RESET  20000u    /* >= 20000 ciclos = 312 us con cualquier optimizacion */
 

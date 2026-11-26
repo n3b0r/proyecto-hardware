@@ -19,6 +19,7 @@
 #define MODO_P5      3
 #define MODO_BLINKS  4
 
+
 #define MODO_EJECUCION  MODO_P5    // <- modo a compilar
 
 #define BLINK_VERSION   5              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis, 6 = prueba WDT)
@@ -31,6 +32,7 @@
 	#define RT_GE_TEST
 	#define DRV_BOTONES_TEST
 	#define DRV_SC_TEST
+	#define DRV_LEDSTRIP_TEST
 #endif
 
 #if (MODO_EJECUCION < MODO_TESTS) || (MODO_EJECUCION > MODO_BLINKS)
