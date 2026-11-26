@@ -28,7 +28,7 @@
 
 #include "config.h"      // activa SVC_ALARMA_TEST en MODO_TESTS
 
-#define svc_ALARMAS_MAX            4u          // alarmas vivas a la vez
+#define svc_ALARMAS_MAX            8u          // alarmas vivas a la vez
 #define SVC_ALARMA_PERIODO_MS      10u         // periodo de la activacion periodica hardware
 #define SVC_ALARMA_RETARDO_MAX_MS  0x00FFFFFFu // 24 bits de retardo
 

@@ -10,7 +10,7 @@
 typedef uint32_t EVENTO_T;
  
 #define ev_VOID       0u                  // evento nulo
-#define EVENTOS_MAX   8u                  // eventos reservables
+#define EVENTOS_MAX   12u                  // eventos reservables
 #define EVENT_TYPES   (1u + EVENTOS_MAX)  //
 
 #endif 

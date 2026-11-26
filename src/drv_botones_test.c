@@ -1,20 +1,22 @@
 /* ************
  *
- * Test automatico del driver de botones. Solo se compila con DRV_BOTONES_TEST
- * (config.h, MODO_TESTS). El hardware (hal_ext_int) se sustituye por una
- * simulacion: pulsar() hace lo que haria la RSI real y los periodos de la
- * activacion periodica se simulan a mano, como en el test de rt_GE.
+ * Test automatico del driver de botones 
+ * Solo se compila con DRV_BOTONES_TEST (config.h, MODO_TESTS). El hardware
+ * (hal_ext_int) se sustituye por una simulacion: pulsar() hace lo que haria la
+ * RSI real y los periodos de la activacion periodica se simulan a mano, como
+ * en el test de rt_GE.
  * Devuelve 0 si todo es correcto o una mascara:
  *   bit0 (1)    iniciar no configura, habilita y prepara para despertar todos los botones
- *   bit1 (2)    una pulsacion no deshabilita los botones o no avisa con su numero
+ *   bit1 (2)    una pulsacion no deshabilita su boton, deshabilita otros o no avisa con su numero
  *   bit2 (4)    los rebotes o mantener pulsado generan mas avisos
  *   bit3 (8)    drv_botones_pulsado no refleja el estado del boton
- *   bit4 (16)   se vuelven a habilitar antes de soltar o antes de pasar Trd
- *   bit5 (32)   no se vuelven a habilitar despues de soltar
- *   bit6 (64)   otra pulsacion durante la gestion genera un aviso
+ *   bit4 (16)   el boton se vuelve a habilitar antes de soltar o antes de pasar Trd
+ *   bit5 (32)   el boton no se vuelve a habilitar despues de soltar
+ *   bit6 (64)   otro boton pulsado durante la gestion no se avisa (pulsaciones simultaneas)
  *   bit7 (128)  tras terminar, una nueva pulsacion no funciona
  *   bit8 (256)  una pulsacion mas corta que Trp no termina bien
- *   bit9 (512)  un boton que sigue pulsado al rehabilitar no se avisa o deja otros habilitados
+ *   bit9 (512)  un boton que sigue pulsado al rehabilitar no se avisa de nuevo
+ *   bit10 (1024) todos los botones pulsados a la vez no generan un aviso cada uno
  */
 #include "drv_botones.h"
 #include "board.h"
@@ -37,9 +39,7 @@ static bool s_habilitado[PINES_MAX];
 static bool s_despertar[PINES_MAX];
 static bool s_pulsado[PINES_MAX];
 
-// guarda cb
 void test_ext_int_iniciar(test_ext_int_cb_t f_callback){ s_rsi = f_callback; }
-// guarda q se configuro y ya
 bool test_ext_int_config_pin(HAL_GPIO_PIN_T pin){ s_configurado[pin] = true; return true; }
 /* Como en el LPC (por nivel): si se habilita con el boton pulsado, salta ya */
 void test_ext_int_habilitar(HAL_GPIO_PIN_T pin){
@@ -69,11 +69,13 @@ static void soltar(HAL_GPIO_PIN_T pin){
 /* ---- Aplicacion de prueba --------------------------------------------------- */
 static uint32_t s_avisos;
 static uint32_t s_ultimo_boton;
+static uint32_t s_avisos_boton[BUTTONS_NUMBER + 1u];
 
 static void tarea_app(EVENTO_T id, uint32_t aux){
 	(void)id;
 	s_avisos++;
 	s_ultimo_boton = aux;
+	if (aux <= BUTTONS_NUMBER) s_avisos_boton[aux]++;
 }
 
 static void tratar_pendientes(void){
@@ -113,6 +115,7 @@ uint32_t drv_botones_test(void){
 		s_configurado[i] = false; s_habilitado[i] = false;
 		s_despertar[i] = false;   s_pulsado[i] = false;
 	}
+	for (i = 0; i <= BUTTONS_NUMBER; i++) s_avisos_boton[i] = 0;
 	s_avisos = 0;
 	s_ultimo_boton = 0;
 
@@ -128,38 +131,42 @@ uint32_t drv_botones_test(void){
 	}
 	if (!todos_habilitados(true)) errores |= 1;
 
-	/* Pulsar el boton 2: se deshabilitan todos y la app recibe un aviso con un 2 */
+	/* Pulsar el boton 2: solo se deshabilita el 2 y la app recibe un aviso con un 2 */
 	pulsar(pin_b);
-	if (!todos_habilitados(false)) errores |= 2;
+	if (s_habilitado[pin_b] || !s_habilitado[pin_a]) errores |= 2;
 	tratar_pendientes();
 	if (s_avisos != 1 || s_ultimo_boton != 2) errores |= 2;
 	if (!drv_botones_pulsado(2) || drv_botones_pulsado(1)) errores |= 8;
 
 	/* Rebotes durante Trp y mantener pulsado mucho rato: ningun aviso mas */
 	soltar(pin_b); pulsar(pin_b); soltar(pin_b); pulsar(pin_b);
+	if (s_rsi != 0) s_rsi(pin_b);                /* interrupcion repetida del mismo boton */
 	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS) + 20u);
 	if (s_avisos != 1) errores |= 4;
-	if (!todos_habilitados(false)) errores |= 16;
+	if (s_habilitado[pin_b]) errores |= 16;
 
-	/* Otro boton durante la gestion (o dos interrupciones seguidas): ignorado */
+	/* Otro boton durante la gestion del 2: SI se avisa (dos jugadores a la vez) */
 	pulsar(pin_a);
-	if (s_rsi != 0) s_rsi(pin_a);
 	tratar_pendientes();
-	if (s_avisos != 1) errores |= 64;
+	if (s_avisos != 2 || s_ultimo_boton != 1) errores |= 64;
 	soltar(pin_a);
+	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS));
+	esperar_fin();
+	if (!s_habilitado[pin_a]) errores |= 64;     /* el 1 termina aunque el 2 siga pulsado */
+	if (s_habilitado[pin_b]) errores |= 16;
 
-	/* Soltar: sigue deshabilitado durante Trd, luego se habilita */
+	/* Soltar el 2: sigue deshabilitado durante Trd, luego se habilita */
 	soltar(pin_b);
 	if (drv_botones_pulsado(2)) errores |= 8;
 	pasar_periodos(1);
-	if (!todos_habilitados(false)) errores |= 16;
+	if (s_habilitado[pin_b]) errores |= 16;
 	esperar_fin();
 	if (!todos_habilitados(true)) errores |= 32;
 
 	/* Nueva pulsacion tras terminar: funciona */
 	pulsar(pin_a);
 	tratar_pendientes();
-	if (s_avisos != 2 || s_ultimo_boton != 1) errores |= 128;
+	if (s_avisos != 3 || s_ultimo_boton != 1) errores |= 128;
 	soltar(pin_a);
 	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS));
 	esperar_fin();
@@ -171,20 +178,32 @@ uint32_t drv_botones_test(void){
 	soltar(pin_b);
 	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS));
 	esperar_fin();
-	if (s_avisos != 3 || !todos_habilitados(true)) errores |= 256;
+	if (s_avisos != 4 || !todos_habilitados(true)) errores |= 256;
 
-	/* Se suelta el 2 con el 1 pulsado: al rehabilitar salta el 1 y nada queda habilitado */
+	/* Como en el LPC (por nivel): si al rehabilitar sigue pulsado, salta otra vez */
 	pulsar(pin_b);
-	tratar_pendientes();
-	pulsar(pin_a);
+	tratar_pendientes();                          /* aviso 5 */
+	soltar(pin_b);
+	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS)); /* e_salida */
+	s_pulsado[pin_b] = true;                      /* vuelve a estar pulsado sin flanco */
+	esperar_fin();                                /* al rehabilitar: aviso 6 */
+	if (s_avisos != 6 || s_ultimo_boton != 2 || s_habilitado[pin_b]) errores |= 512;
 	soltar(pin_b);
 	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS));
 	esperar_fin();
-	if (s_avisos != 5 || s_ultimo_boton != 1 || !todos_habilitados(false)) errores |= 512;
-	soltar(pin_a);
+	if (!todos_habilitados(true)) errores |= 512;
+
+	/* Todos los botones a la vez: un aviso por boton */
+	for (i = 0; i <= BUTTONS_NUMBER; i++) s_avisos_boton[i] = 0;
+	for (i = 0; i < BUTTONS_NUMBER; i++) pulsar(pines[i]);
+	tratar_pendientes();
+	for (i = 1; i <= BUTTONS_NUMBER; i++){
+		if (s_avisos_boton[i] != 1) errores |= 1024;
+	}
+	for (i = 0; i < BUTTONS_NUMBER; i++) soltar(pines[i]);
 	pasar_periodos(PERIODOS(DRV_BOTONES_TRP_MS));
 	esperar_fin();
-	if (!todos_habilitados(true)) errores |= 512;
+	if (!todos_habilitados(true)) errores |= 1024;
 
 	/* Dejar el runtime limpio */
 	rt_FIFO_inicializar();

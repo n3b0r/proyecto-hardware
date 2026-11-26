@@ -32,8 +32,8 @@ typedef struct {
 	Tiempo_us_t TS;
 } EVENTO;
 
-static EVENTO s_cola[FIFO_TAMANO];
-static uint32_t          s_escritura = 0;
+static volatile EVENTO s_cola[FIFO_TAMANO];
+static volatile uint32_t          s_escritura = 0;
 static uint32_t          s_lectura   = 0;
 static volatile uint32_t s_pendientes = 0;
 static uint32_t          s_estadisticas[EVENT_TYPES];

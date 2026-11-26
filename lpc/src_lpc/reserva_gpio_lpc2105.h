@@ -25,4 +25,6 @@ enum { 	MONITOR1_GPIO = 28,
 				MONITOR3_GPIO = 30,
 				MONITOR4_GPIO = 31,
 };
+
+enum { LEDSTRIP_GPIO = 8};
 #endif

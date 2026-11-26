@@ -19,7 +19,7 @@
 #define MODO_P5      3
 #define MODO_BLINKS  4
 
-#define MODO_EJECUCION  MODO_BLINKS     // <- modo a compilar
+#define MODO_EJECUCION  MODO_P5    // <- modo a compilar
 
 #define BLINK_VERSION   5              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis, 6 = prueba WDT)
 
