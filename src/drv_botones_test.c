@@ -37,7 +37,9 @@ static bool s_habilitado[PINES_MAX];
 static bool s_despertar[PINES_MAX];
 static bool s_pulsado[PINES_MAX];
 
+// guarda cb
 void test_ext_int_iniciar(test_ext_int_cb_t f_callback){ s_rsi = f_callback; }
+// guarda q se configuro y ya
 bool test_ext_int_config_pin(HAL_GPIO_PIN_T pin){ s_configurado[pin] = true; return true; }
 /* Como en el LPC (por nivel): si se habilita con el boton pulsado, salta ya */
 void test_ext_int_habilitar(HAL_GPIO_PIN_T pin){

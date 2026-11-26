@@ -29,8 +29,7 @@ static void programar_inactividad(void){
 	                   s_ev_inactividad, 0);
 }
 
-/* Prepara la aplicacion y duerme. Al despertar las dos placas se reinician;
- * si alguna vez una plataforma continuase, se vuelve a contar la inactividad. */
+/* Prepara la aplicacion y duerme.  */
 static void dormir(void){
 	if (s_f_antes_de_dormir != 0) s_f_antes_de_dormir();
 #ifdef RT_GE_TEST

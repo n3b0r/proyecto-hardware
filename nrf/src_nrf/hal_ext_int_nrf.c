@@ -21,7 +21,7 @@
 /* GPIOTE CONFIG (6.10.4): MODE bits 1..0, PSEL bits 12..8, POLARITY bits 17..16 */
 #define GPIOTE_MODO_EVENTO      1u
 #define GPIOTE_PSEL_POS         8u
-#define GPIOTE_FLANCO_BAJADA    (2u << 16)         /* HiToLo */
+#define GPIOTE_FLANCO_BAJADA    (2u << 16)
 
 static hal_ext_int_cb_t s_callback = 0;
 static uint32_t         s_pin_de_canal[CANALES_GPIOTE];
@@ -49,6 +49,7 @@ void GPIOTE_IRQHandler(void){
 	}
 }
 
+// guardar callback y interrupciones apagadas
 void hal_ext_int_iniciar(hal_ext_int_cb_t f_callback){
 	s_callback = f_callback;
 	s_canales_usados = 0;
@@ -57,6 +58,7 @@ void hal_ext_int_iniciar(hal_ext_int_cb_t f_callback){
 	NVIC_EnableIRQ(GPIOTE_IRQn);
 }
 
+/// preparar pin paa inerrumpir
 bool hal_ext_int_config_pin(HAL_GPIO_PIN_T pin){
 	uint32_t c = canal_de_pin(pin);
 
@@ -68,11 +70,13 @@ bool hal_ext_int_config_pin(HAL_GPIO_PIN_T pin){
 
 	NRF_GPIOTE->INTENCLR = 1u << c;
 	NRF_P0->PIN_CNF[pin] = PIN_CNF_ENTRADA_PULLUP;
+	// vigilar el pin [pin] del canal c
 	NRF_GPIOTE->CONFIG[c] = GPIOTE_MODO_EVENTO | (pin << GPIOTE_PSEL_POS) | GPIOTE_FLANCO_BAJADA;
-	NRF_GPIOTE->EVENTS_IN[c] = 0;
+	NRF_GPIOTE->EVENTS_IN[c] = 0; // borrar flag
 	return true;
 }
 
+// borrar pendiente y enceder
 void hal_ext_int_habilitar(HAL_GPIO_PIN_T pin){
 	uint32_t c = canal_de_pin(pin);
 	if (c == CANAL_NINGUNO) return;
@@ -81,20 +85,24 @@ void hal_ext_int_habilitar(HAL_GPIO_PIN_T pin){
 	NRF_GPIOTE->INTENSET = 1u << c;
 }
 
+// apagar pin
 void hal_ext_int_deshabilitar(HAL_GPIO_PIN_T pin){
 	uint32_t c = canal_de_pin(pin);
 	if (c == CANAL_NINGUNO) return;
 	NRF_GPIOTE->INTENCLR = 1u << c;
 }
 
+// true si esta pulsado
 bool hal_ext_int_activa(HAL_GPIO_PIN_T pin){
 	return (NRF_P0->IN & (1u << pin)) == 0;            /* activo a nivel bajo */
 }
 
+// poder desperatr a la placa
 void hal_ext_int_habilitar_despertar(HAL_GPIO_PIN_T pin){
 	NRF_P0->PIN_CNF[pin] = (NRF_P0->PIN_CNF[pin] & ~PIN_CNF_SENSE_MASCARA) | PIN_CNF_SENSE_BAJO;
 }
 
+// no poder desperatr a la placa
 void hal_ext_int_deshabilitar_despertar(HAL_GPIO_PIN_T pin){
 	NRF_P0->PIN_CNF[pin] &= ~PIN_CNF_SENSE_MASCARA;
 }
