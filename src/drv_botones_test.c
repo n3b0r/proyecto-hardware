@@ -27,6 +27,7 @@
 #include "drv_tiempo.h"
 
 #ifdef DRV_BOTONES_TEST
+typedef void (*test_ext_int_cb_t)(uint32_t pin);
 
 #define PINES_MAX             32u
 #define EV_PERIODICO_ALARMAS  1u

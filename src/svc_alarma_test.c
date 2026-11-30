@@ -1,7 +1,7 @@
 /* ************
  *
  * Test automatico del servicio de alarmas. Solo se compila con SVC_ALARMA_TEST
- * (config.h, MODO_TESTS). Supone SVC_ALARMA_PERIODO_MS = 10 y svc_ALARMAS_MAX = 4.
+ * (config.h, MODO_TESTS). Supone SVC_ALARMA_PERIODO_MS = 10.
  * El test para la activacion periodica hardware y simula los periodos
  * llamando a svc_alarma_actualizar. Devuelve 0 si todo es correcto o una mascara:
  *   bit0 (1)    svc_alarma_codificar no empaqueta bien los campos
@@ -46,6 +46,10 @@ static void pasar_periodos(uint32_t n){
 	while (n-- > 0) svc_alarma_actualizar(s_ev_periodico_test, 0);
 }
 
+static EVENTO_T ev_llenado(uint32_t i){
+	return (EVENTO_T)((i < 4u) ? (2u + i) : (5u + i));
+}
+
 /* Vacia todas las alarmas cancelando los eventos 1..EVENTOS_MAX */
 static void cancelar_todas(void){
 	EVENTO_T ev;
@@ -55,6 +59,7 @@ static void cancelar_todas(void){
 uint32_t svc_alarma_test(void){
 	const EVENTO_T EV_A = 5, EV_B = 6, EV_C = 7, EV_D = 8;
 	uint32_t errores = 0;
+	uint32_t i;
 
 	/* Codificacion: bit 31 periodica, bits 30..24 flags, bits 23..0 retardo */
 	if (svc_alarma_codificar(false, 500, 0) != 500u)                                  errores |= 1;
@@ -122,12 +127,16 @@ uint32_t svc_alarma_test(void){
 	pasar_periodos(5);
 	if (s_avisos_n != 0) errores |= 64;
 
-	/* Overflow: caben 4 alarmas, la quinta no */
+	/* Overflow: caben svc_ALAMAS_MAX alarmas, la quinta no */
 	cancelar_todas();
-	svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), 2, 0);
-	svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), 3, 0);
-	svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), 4, 0);
-	svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), EV_A, 0);
+	cancelar_todas();
+	for (i = 0; i < svc_ALARMAS_MAX; i++){
+		if (ev_llenado(i) > EVENTOS_MAX){     //no quedan eventos para llenar la tabla 
+			errores |= 128;
+			break;
+		}
+		svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), ev_llenado(i), 0);
+	}
 	if (svc_alarma_hubo_overflow()) errores |= 128;
 	svc_alarma_activar(svc_alarma_codificar(false, 1000, 0), 2, 0);   /* reprogramar no es nueva */
 	if (svc_alarma_hubo_overflow()) errores |= 128;

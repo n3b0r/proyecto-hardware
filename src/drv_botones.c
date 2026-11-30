@@ -15,6 +15,16 @@
 #include "svc_alarma.h"
 
 #ifdef DRV_BOTONES_TEST
+
+	// hardware simulado del test( drv_botones_test.c)
+	typedef void (*test_ext_int_cb_t)(uint32_t pin);
+	void test_ext_int_iniciar(test_ext_int_cb_t f_callback);
+	bool test_ext_int_config_pin(HAL_GPIO_PIN_T pin);
+	void test_ext_int_habilitar(HAL_GPIO_PIN_T pin);
+	void test_ext_int_deshabilitar(HAL_GPIO_PIN_T pin);
+	bool test_ext_int_activa(HAL_GPIO_PIN_T pin);
+	void test_ext_int_habilitar_despertar(HAL_GPIO_PIN_T pin);
+	
 	#define EXT_INT_INICIAR              test_ext_int_iniciar
 	#define EXT_INT_CONFIG_PIN           test_ext_int_config_pin
 	#define EXT_INT_HABILITAR            test_ext_int_habilitar
@@ -49,6 +59,8 @@ static bool              s_paso_activo = false;             /* alarma periodica 
 static ESTADO_BOTONES_T  s_estado[BUTTONS_NUMBER];
 static uint32_t          s_restante_ms[BUTTONS_NUMBER];     /* tiempo que le queda al estado */
 static volatile bool     s_ocupado[BUTTONS_NUMBER];         /* lo pone la RSI, lo quita e_salida */
+
+static void drv_botones_actualizar(EVENTO_T ID_evento, uint32_t auxData); // declaracion ya q la usa drv_botones_iniciar
 
 /* Numero de boton (1..N) del pin, o 0 si no es de un boton */
 static uint32_t boton_de_pin(uint32_t pin){
@@ -142,7 +154,7 @@ static void vencer(uint32_t i){
 	}
 }
 
-void drv_botones_actualizar(EVENTO_T ID_evento, uint32_t auxData){
+static void drv_botones_actualizar(EVENTO_T ID_evento, uint32_t auxData){
 	uint32_t i;
 	bool alguno_activo = false;
 

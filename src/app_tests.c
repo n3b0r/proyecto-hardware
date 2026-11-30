@@ -18,6 +18,7 @@
 #include "rt_GE.h"
 #include "drv_botones.h"
 #include "drv_sc.h"
+#include "drv_ledstrip.h"
 
 #define LED_TESTS_OK     1
 #define LED_TESTS_FALLO  2
