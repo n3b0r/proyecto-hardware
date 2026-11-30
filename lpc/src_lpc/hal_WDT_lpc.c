@@ -1,13 +1,13 @@
 /* *****************************************************************************
- * HAL Watchdog para LPC2105 (hal_WDT_lpc.c), capitulo 17 del manual
+ * HAL Watchdog para LPC2105 (hal_WDT_lpc.c)
  *
  * El WDT cuenta a PCLK/4 (PCLK = 15 MHz). Se arranca y se alimenta con dos
  * escrituras seguidas en WDFEED (0xAA y 0x55); si se interrumpen entre las
- * dos la secuencia no es valida. Por eso drv_WDT llama a hal_WDT_iniciar y a
- * hal_WDT_feed dentro de una seccion critica.
+ * dos la secuencia no es valida.
  */
 #include <LPC210x.H>
 #include "hal_WDT.h"
+#include "hal_sc.h"
 
 #define WDT_PCLK_HZ        15000000u
 #define WDT_PRESCALER      4u
@@ -35,8 +35,10 @@ void hal_WDT_iniciar(uint32_t sec){
 }
 
 void hal_WDT_feed(void){
-	WDFEED = 0xAAu;            /* se llama con las IRQ deshabilitadas (drv_WDT) */
+	uint32_t irq = hal_sc_entrar();
+	WDFEED = 0xAAu;            
 	WDFEED = 0x55u;
+	hal_sc_salir(irq);
 }
 
 bool hal_WDT_reinicio_por_WDT(void){
