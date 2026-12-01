@@ -50,7 +50,6 @@ static uint32_t       s_num_leds;        	// lo devuelve drv_ledstrip_iniciar
 static uint8_t        s_pista[PISTA_MAX];	// indices de color
 static uint32_t       s_paso_cuenta;     	// 0, 1, 2 en la cuenta atras
 static uint32_t       s_ticks_sin_pulsar;	// para detectar abandono
-static uint32_t       s_ganador;					// el ganador
 
 static EVENTO_T  s_ev_pulsar  = ev_VOID;
 static EVENTO_T  s_ev_tick    = ev_VOID;
@@ -163,14 +162,14 @@ static void entrar_e_inicio(void){
 }
 
 //
-static void entrar_e_esperando(){
+static void entrar_e_esperando(void){
 	s_estado = e_esperando;
 	reiniciar_jugadores();
 	pintar_jugadores();
 	programar_timeout(0);
 }
 
-static void entrar_e_cuenta_atras(){
+static void entrar_e_cuenta_atras(void){
 	s_estado = e_cuenta_atras;
 	s_paso_cuenta = 0;
 	pintar_todo(COLOR_ROJO);
@@ -191,7 +190,6 @@ static void entrar_e_carrera(void){
 
 static void entrar_e_fin(uint32_t ganador){
 	s_estado = e_fin;
-	s_ganador = ganador;
 	pintar_todo((uint8_t)(ganador + 1u));   // pinta todo del color del jugador
 	programar_timeout(T_FIN_MS);
 }
@@ -278,7 +276,7 @@ static void	juego_tratar(EVENTO_T id, uint32_t aux){
 					}
 				}
 			} else if (id == s_ev_tick){
-				tick_carrera();			// falta
+				tick_carrera();		
 			}
 			break;
 			
