@@ -47,6 +47,11 @@ void rt_estadisticas_evento(EVENTO_T ID_evento, Tiempo_us_t TS, uint32_t pendien
 void rt_estadisticas_espera_inicio(void);
 void rt_estadisticas_espera_fin(void);
 
+#ifdef RT_ESTADISTICAS_TEST
+/** 0 si todo OK o mascara de bits con los chequeos fallidos (ver rt_estadisticas_test.c). */
+uint32_t rt_estadisticas_test(void);
+#endif
+
 #else
 #define rt_estadisticas_evento(id, ts, n)   ((void)0)
 #define rt_estadisticas_espera_inicio()     ((void)0)

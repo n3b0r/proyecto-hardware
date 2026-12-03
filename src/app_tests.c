@@ -19,6 +19,7 @@
 #include "drv_botones.h"
 #include "drv_sc.h"
 #include "drv_ledstrip.h"
+#include "rt_estadisticas.h"
 
 #define LED_TESTS_OK     1
 #define LED_TESTS_FALLO  2
@@ -33,6 +34,7 @@ static volatile uint32_t s_errores_rt_GE        = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_botones      = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_sc           = 0xFFFFFFFFu;
 static volatile uint32_t s_errores_ledstrip	= 0xFFFFFFFFu;
+static volatile uint32_t s_errores_estadisticas = 0xFFFFFFFFu;
 
 uint32_t app_tests_ejecutar(void){
 	uint32_t errores_totales;
@@ -45,9 +47,11 @@ uint32_t app_tests_ejecutar(void){
 	s_errores_botones     = drv_botones_test();
 	s_errores_sc          = drv_sc_test();
 	s_errores_ledstrip						= drv_ledstrip_test();
+	s_errores_estadisticas = rt_estadisticas_test();
 
 	errores_totales = s_errores_diagnostico | s_errores_fifo | s_errores_GE | s_errores_alarma |
-	                  s_errores_rt_GE | s_errores_botones | s_errores_sc | s_errores_ledstrip;
+	                  s_errores_rt_GE | s_errores_botones | s_errores_sc | s_errores_ledstrip |
+	                  s_errores_estadisticas;
 
 	if (errores_totales == 0){
 		(void)drv_led_establecer(LED_TESTS_OK, LED_ON);

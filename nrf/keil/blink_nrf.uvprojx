@@ -657,6 +657,11 @@
               <FileType>5</FileType>
               <FilePath>..\..\src\rt_estadisticas.h</FilePath>
             </File>
+            <File>
+              <FileName>rt_estadisticas_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\rt_estadisticas_test.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

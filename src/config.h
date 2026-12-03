@@ -20,7 +20,9 @@
 #define MODO_BLINKS  4
 
 
-#define MODO_EJECUCION  MODO_P5    // <- modo a compilar
+#ifndef MODO_EJECUCION                 // un target de Keil lo puede fijar (C/C++ > Define)
+	#define MODO_EJECUCION  MODO_P5    // <- modo a compilar
+#endif
 
 #define BLINK_VERSION   5              // version de blink en MODO_BLINKS (1..4, 5 = blink_v3_bis, 6 = prueba WDT)
 
@@ -33,11 +35,13 @@
 	#define DRV_BOTONES_TEST
 	#define DRV_SC_TEST
 	#define DRV_LEDSTRIP_TEST
+	#define RT_ESTADISTICAS_TEST
 #endif
 
 // Estadisticas de depuracion (RF5, rt_estadisticas): en todo salvo en el target
-// Release, que define RELEASE (Options for Target > C/C++ > Define).
-#ifndef RELEASE
+// Release, que define RELEASE (Options for Target > C/C++ > Define). En
+// MODO_TESTS siempre, para poder probarlas.
+#if !defined(RELEASE) || MODO_EJECUCION == MODO_TESTS
 	#define RT_ESTADISTICAS
 #endif
 
