@@ -59,9 +59,8 @@ static bool tratar_un_evento(void){
 	uint8_t     pendientes = rt_FIFO_extraer(&ID_evento, &auxData, &TS);
 
 	if (pendientes == 0) return false;
-	rt_estadisticas_evento_inicio(ID_evento, TS, pendientes);
+	rt_estadisticas_evento(ID_evento, TS, pendientes);
 	svc_GE_despachar(ID_evento, auxData);
-	rt_estadisticas_evento_fin();
 	return true;
 }
 
@@ -72,7 +71,6 @@ void rt_GE_iniciar(rt_GE_f_antes_de_dormir_t f_antes_de_dormir){
 #endif
 
 	rt_FIFO_inicializar();
-	rt_estadisticas_reiniciar();
 	svc_GE_iniciar();
 	svc_alarma_iniciar(rt_FIFO_encolar);
 

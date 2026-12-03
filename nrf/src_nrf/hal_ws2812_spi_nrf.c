@@ -11,7 +11,11 @@
  *   bit 0 -> 0xE0 = 11100000: alto 375 ns
  *   bit 1 -> 0xFC = 11111100: alto 750 ns 
  *
- * Memoria: 24 bytes por LED + 300 de reset (162 LEDs: 4188 B de RAM).
+ * El SPIM deja MOSI un momento en alto antes del primer bit: el primer LED lo
+ * sumaba a su primer bit (el MSB del verde) y se quedaba verde fijo. Por eso la
+ * trama empieza tambien con un reset a 0, que aisla ese pulso de los datos.
+ *
+ * Memoria: 24 bytes por LED + 2 x 300 de reset (162 LEDs: 4488 B de RAM).
 */
 
 #include "nrf.h"
@@ -23,7 +27,7 @@
 #define SPI_BIT_0     0xE0u          // un 0 del WS2812
 #define SPI_BIT_1     0xFCu          // un 1 del WS2812
 #define RESET_BYTES   300u           // 300 x 1 us a 0 = reset
-#define BUF_BYTES     (LEDSTRIP_NUM_LEDS * 24u + RESET_BYTES) // 24 bits por led, 1 byte por bit
+#define BUF_BYTES     (RESET_BYTES + LEDSTRIP_NUM_LEDS * 24u + RESET_BYTES) // reset, 1 byte por bit, reset
 
 // Buffer que lee EasyDMA. Tiene que estar en RAM (EasyDMA no lee de flash),
 // por eso es una variable global y no una constante
@@ -51,7 +55,7 @@ void hal_ws2812_iniciar(HAL_GPIO_PIN_T pin, hal_ws2812_cb_t cb_fin){
 }
 
 void hal_ws2812_enviar(const uint8_t *grb, uint32_t num_bytes){
-	uint32_t i, k = 0;                  // k: posicion actual de s_buf
+	uint32_t i, k = RESET_BYTES;        // k: posicion actual de s_buf; el reset inicial ya esta a 0 (global) y no se toca
 	uint8_t  bit;
 
 	// cada bit del WS2812 pasa a ser un byte SPI
