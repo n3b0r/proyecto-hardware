@@ -400,8 +400,8 @@ MEMMAP          EQU     0xE01FC040      ; Memory Mapping Control
                 SUB     R0, R0, #SVC_Stack_Size
 
 ;  Enter User Mode and set its Stack Pointer
-                MSR     CPSR_c, #Mode_USR
-                IF      :DEF:__MICROLIB
+                MSR     CPSR_c, #Mode_SYS
+				IF      :DEF:__MICROLIB
 
                 EXPORT __initial_sp
 
