@@ -24,7 +24,7 @@
 #include "svc_alarma.h"
 #include "drv_ledstrip.h"
 
-#define MAX_JUGADORES   4u
+#define MAX_JUGADORES   4u				// num max de jugadores ( 4 coches )
 #define PISTA_MAX       162u     // tira más larga
 
 typedef struct {
@@ -44,7 +44,7 @@ typedef enum {
 } ESTADOS;
 
 static ESTADOS					 s_estado = e_inicio;
-static JUGADOR_T      s_jug[MAX_JUGADORES];
+static JUGADOR_T      s_jug[MAX_JUGADORES];		// un hueco por jugador
 static uint32_t       s_num_jugadores;   	// numero de botones (4 en nrf y 3 en lpc)
 static uint32_t       s_num_leds;        	// lo devuelve drv_ledstrip_iniciar 
 static uint8_t        s_pista[PISTA_MAX];	// indices de color
@@ -56,11 +56,11 @@ static EVENTO_T  s_ev_tick    = ev_VOID;
 static EVENTO_T  s_ev_timeout = ev_VOID;
 
 #define T_TICK_MS            20u
-#define T_BIENVENIDA_MS    1000u
+#define T_BIENVENIDA_MS    2000u
 #define T_ESPERA_INICIO_MS 5000u     // sin nuevos jugadores -> empieza 
 #define T_PULSACION_LARGA  1000u     // para apuntarse a la carrera
-#define T_PASO_CUENTA_MS   1000u
-#define T_FIN_MS           3000u
+#define T_PASO_CUENTA_MS   1000u			// cuenta atras
+#define T_FIN_MS           5000u			// el tiempo que esta la pista del color del led del ganador
 #define T_ABANDONO_MS     10000u     // nadie pulsa en la carrera -> fin 
 #define VUELTAS_META          3u
 #define BRILLO              40u
@@ -154,14 +154,15 @@ static void reiniciar_jugadores(void){
 //// ESTADOS ////////////
 /////////////////////////
 
-// inicio del juego
+// inicio del juego, pone pista en blanco, depues de T_BIENVENIDA_MS (2s) pasa a e_esperando
 static void entrar_e_inicio(void){
 	s_estado = e_inicio;
 	pintar_todo(COLOR_BLANCO);
 	programar_timeout(T_BIENVENIDA_MS);
 }
 
-//
+// borra los jugadores de partidas anterirores y deja la pista vacia, si se apreta un boton más de 1s se apunta el jugador,
+// si ya ahy jugadores y no se apunta nadie más en 5s, empieza la carrera.
 static void entrar_e_esperando(void){
 	s_estado = e_esperando;
 	reiniciar_jugadores();
@@ -169,6 +170,8 @@ static void entrar_e_esperando(void){
 	programar_timeout(0);
 }
 
+// entra en cuenta atrás para emepzar la carrera, usando los colores del semaforo 
+// (rojo , amarillo  verde), depues del verde empieza la partida
 static void entrar_e_cuenta_atras(void){
 	s_estado = e_cuenta_atras;
 	s_paso_cuenta = 0;
@@ -176,7 +179,7 @@ static void entrar_e_cuenta_atras(void){
 	programar_timeout(T_PASO_CUENTA_MS);
 }
 
-//
+// pone todos los coches en la salida
 static void entrar_e_carrera(void){
 	uint32_t j;
 	s_estado = e_carrera;
@@ -188,18 +191,23 @@ static void entrar_e_carrera(void){
 	pintar();
 }
 
+// pone la tira del color del ganador
 static void entrar_e_fin(uint32_t ganador){
 	s_estado = e_fin;
 	pintar_todo((uint8_t)(ganador + 1u));   // pinta todo del color del jugador
 	programar_timeout(T_FIN_MS);
 }
 
+//////////////////////////////////////
+//// FUNCIONES DEL JUEGO ////////////
+////////////////////////////////////
+
 // pulsacion para apuntarse como jugador
 static void tick_esperando(void){
 	uint32_t j;
 	for (j = 0; j < s_num_jugadores; j++){
 		if (!s_jug[j].pulsando) continue;
-		if (!drv_botones_pulsado(j + 1u)){        /* lo ha soltado antes de tiempo */
+		if (!drv_botones_pulsado(j + 1u)){        // lo ha soltado antes de tiempo
 			s_jug[j].pulsando = false;
 			continue;
 		}
@@ -208,7 +216,7 @@ static void tick_esperando(void){
 			s_jug[j].pulsando = false;
 			s_jug[j].juega = true;
 			pintar_jugadores();
-			programar_timeout(T_ESPERA_INICIO_MS); /* 5 s sin nuevos -> empieza */
+			programar_timeout(T_ESPERA_INICIO_MS); // 5s sin nuevos -> empieza
 		}
 	}
 }
@@ -216,7 +224,7 @@ static void tick_esperando(void){
 static void tick_carrera(void){
 	s_ticks_sin_pulsar++;
 	if (s_ticks_sin_pulsar >= (T_ABANDONO_MS / T_TICK_MS)){
-		entrar_e_fin(primer_coche());          // abandono: gana el que va primero
+		entrar_e_fin(primer_coche());          // abandono > gana el que va primero
 		return;
 	}
 	pintar();

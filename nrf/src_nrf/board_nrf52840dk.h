@@ -44,6 +44,8 @@
 
 // TIRA DE LEDS WS2812B
 #define LEDSTRIP_PIN       NRF_GPIO_PIN_MAP(0,4)
-#define LEDSTRIP_NUM_LEDS  5
+//#define LEDSTRIP_NUM_LEDS  5      // tira de leds de la placa
+//#define LEDSTRIP_NUM_LEDS  81     // maqueta mas pequeña
+#define LEDSTRIP_NUM_LEDS  162			// maqueta grande
 
 #endif

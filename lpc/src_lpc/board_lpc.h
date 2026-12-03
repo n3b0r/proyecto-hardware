@@ -47,6 +47,8 @@
 
 // TIRA DE LEDS
 #define LEDSTRIP_PIN       (LEDSTRIP_GPIO)
-#define LEDSTRIP_NUM_LEDS  5
+#define LEDSTRIP_NUM_LEDS  5      // tira de leds de la placa
+//#define LEDSTRIP_NUM_LEDS  81     // maqueta mas pequeña
+//#define LEDSTRIP_NUM_LEDS  162			// maqueta grande
 
 #endif

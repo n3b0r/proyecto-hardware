@@ -21,7 +21,7 @@
 #define SPI_BIT_0     0xE0u          // un 0 del WS2812
 #define SPI_BIT_1     0xFCu          // un 1 del WS2812
 #define RESET_BYTES   300u           // 300 x 1 us a 0 = reset
-#define SCK_LIBRE     31u            // P0.31: libre en la DK, no se conecta 
+#define SCK_LIBRE     27u            // 31, 30, 29 y 28 son los monitores
 #define BUF_BYTES     (LEDSTRIP_NUM_LEDS * 24u + RESET_BYTES) // 24 bits por led, 1 byte por bit
 
 // Buffer que lee EasyDMA. Tiene que estar en RAM (EasyDMA no lee de flash),
