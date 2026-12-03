@@ -10,10 +10,11 @@
  *
  *   app (indices) --> drv_ledstrip (paleta, brillo, framebuffer) --> hal_ws2812 --> tira
  *
- * Paleta: indice 0 = negro y 255 = blanco, fijos. 1..254 configurables.
- * Por defecto: 1 rojo, 2 verde, 3 azul, 4 amarillo (un color por jugador).
+ * Paleta: indice 0 = negro y 255 = blanco, fijos. 1..254 configurables
+ * (empiezan en negro: cada aplicacion carga sus colores).
  *
- * Longitud y pin: LEDSTRIP_NUM_LEDS y LEDSTRIP_PIN en board.h.
+ * Longitud y pin: LEDSTRIP_NUM_LEDS (como mucho DRV_LEDSTRIP_MAX_LEDS) y
+ * LEDSTRIP_PIN en board.h.
  */
  
 #ifndef DRV_LEDSTRIP_H
@@ -28,13 +29,15 @@
 #define COLOR_NEGRO   0u
 #define COLOR_BLANCO  255u
 
+#define DRV_LEDSTRIP_MAX_LEDS  162u   // tira mas larga (maqueta grande): la app puede dimensionar con esto
+
 /** Funcion para avisar del fin de envio (normalmente rt_FIFO_encolar). */
 typedef void (*drv_ledstrip_cb_t)(uint32_t ID_evento, uint32_t auxData);
 
 /**
- * Inicia el driver y el HAL, carga la paleta por defecto, brillo maximo y
- * apaga la tira. Al acabar cada envio llama a cb(ev_fin, 0); con ev_VOID no
- * avisa. Devuelve el numero de LEDs de la tira.
+ * Inicia el driver y el HAL, pone la paleta a negro (salvo el 255, blanco),
+ * brillo maximo y apaga la tira. Al acabar cada envio llama a cb(ev_fin, 0);
+ * con ev_VOID no avisa. Devuelve el numero de LEDs de la tira.
  */
 uint32_t drv_ledstrip_iniciar(drv_ledstrip_cb_t cb, EVENTO_T ev_fin);
 
@@ -50,6 +53,13 @@ void drv_ledstrip_brillo(uint8_t brillo);
  * Copia los datos, asi que la aplicacion puede cambiar su vector al volver.
  */
 bool drv_ledstrip_mostrar(const uint8_t *indices);
+
+/**
+ * Apaga la tira y no vuelve hasta que el envio ha salido entero (como mucho
+ * dos envios, ~9 ms con 162 LEDs). Para antes de dormir: el System OFF
+ * cortaria un envio por DMA a medias. Necesita las IRQ habilitadas.
+ */
+void drv_ledstrip_apagar(void);
 
 #ifdef DRV_LEDSTRIP_TEST
 /** 0 si todo OK o mascara de bits con los chequeos fallidos (ver drv_ledstrip_test.c). */
