@@ -12,6 +12,7 @@
 #include "drv_consumo.h"
 #include "drv_tiempo.h"
 #include "drv_WDT.h"
+#include "rt_estadisticas.h"
 
 #define PRIORIDAD_INACTIVIDAD     0u     /* el evento de inactividad solo lo trata rt_GE */
 #define PRIORIDAD_EVENTO_USUARIO  255u   /* la ultima: la aplicacion trata antes el evento */
@@ -55,9 +56,12 @@ static bool tratar_un_evento(void){
 	EVENTO_T    ID_evento;
 	uint32_t    auxData;
 	Tiempo_us_t TS;
+	uint8_t     pendientes = rt_FIFO_extraer(&ID_evento, &auxData, &TS);
 
-	if (rt_FIFO_extraer(&ID_evento, &auxData, &TS) == 0) return false;
+	if (pendientes == 0) return false;
+	rt_estadisticas_evento_inicio(ID_evento, TS, pendientes);
 	svc_GE_despachar(ID_evento, auxData);
+	rt_estadisticas_evento_fin();
 	return true;
 }
 
@@ -68,6 +72,7 @@ void rt_GE_iniciar(rt_GE_f_antes_de_dormir_t f_antes_de_dormir){
 #endif
 
 	rt_FIFO_inicializar();
+	rt_estadisticas_reiniciar();
 	svc_GE_iniciar();
 	svc_alarma_iniciar(rt_FIFO_encolar);
 
@@ -85,7 +90,9 @@ void rt_GE_lanzador(void){
 	while (1){
 		drv_WDT_alimentar();
 		if (!tratar_un_evento()){
+			rt_estadisticas_espera_inicio();
 			drv_consumo_esperar();
+			rt_estadisticas_espera_fin();
 		}
 	}
 }

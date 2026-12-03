@@ -686,6 +686,16 @@
               <FileType>5</FileType>
               <FilePath>..\..\src\hal_ws2812.h</FilePath>
             </File>
+            <File>
+              <FileName>rt_estadisticas.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\rt_estadisticas.c</FilePath>
+            </File>
+            <File>
+              <FileName>rt_estadisticas.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\rt_estadisticas.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -35,6 +35,12 @@
 	#define DRV_LEDSTRIP_TEST
 #endif
 
+// Estadisticas de depuracion (RF5, rt_estadisticas): en todo salvo en el target
+// Release, que define RELEASE (Options for Target > C/C++ > Define).
+#ifndef RELEASE
+	#define RT_ESTADISTICAS
+#endif
+
 #if (MODO_EJECUCION < MODO_TESTS) || (MODO_EJECUCION > MODO_BLINKS)
 	#error "MODO_EJECUCION no valido"
 #endif

@@ -23,6 +23,7 @@
 #include "svc_GE.h"
 #include "svc_alarma.h"
 #include "drv_ledstrip.h"
+#include "rt_estadisticas.h"
 
 #define MAX_JUGADORES   4u				// num max de jugadores ( 4 coches )
 #define PISTA_MAX       DRV_LEDSTRIP_MAX_LEDS     // tira más larga
@@ -185,6 +186,7 @@ static void entrar_e_cuenta_atras(void){
 static void entrar_e_carrera(void){
 	uint32_t j;
 	s_estado = e_carrera;
+	rt_estadisticas_reiniciar();             // metricas (RF5) de esta carrera
 	for (j = 0; j < s_num_jugadores; j++){
 		s_jug[j].pos = 0;
 		s_jug[j].vueltas = 0;
@@ -196,6 +198,7 @@ static void entrar_e_carrera(void){
 // pone la tira del color del ganador
 static void entrar_e_fin(uint32_t ganador){
 	s_estado = e_fin;
+	rt_estadisticas_cerrar();                // quedan en rt_estadisticas_ultimo
 	pintar_todo((uint8_t)(ganador + 1u));   // pinta todo del color del jugador
 	programar_timeout(T_FIN_MS);
 }
