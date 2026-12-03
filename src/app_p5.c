@@ -23,10 +23,9 @@
 #include "svc_GE.h"
 #include "svc_alarma.h"
 #include "drv_ledstrip.h"
-#include "rt_estadisticas.h"
 
 #define MAX_JUGADORES   4u				// num max de jugadores ( 4 coches )
-#define PISTA_MAX       DRV_LEDSTRIP_MAX_LEDS     // tira más larga
+#define PISTA_MAX       162u     // tira más larga
 
 typedef struct {
 	bool     juega;  		    // true es que juega esta partida 
@@ -51,7 +50,6 @@ static uint32_t       s_num_leds;        	// lo devuelve drv_ledstrip_iniciar
 static uint8_t        s_pista[PISTA_MAX];	// indices de color
 static uint32_t       s_paso_cuenta;     	// 0, 1, 2 en la cuenta atras
 static uint32_t       s_ticks_sin_pulsar;	// para detectar abandono
-static bool           s_repintar;        	// s_pista tiene cambios sin enviar a la tira
 
 static EVENTO_T  s_ev_pulsar  = ev_VOID;
 static EVENTO_T  s_ev_tick    = ev_VOID;
@@ -69,9 +67,8 @@ static EVENTO_T  s_ev_timeout = ev_VOID;
 
 #define PRIORIDAD_JUEGO      1u				// depues de los botones y antes que rt_GE
 
-#define COLOR_ROJO           1u     // el jugador j usa el color j + 1
+#define COLOR_ROJO           1u
 #define COLOR_VERDE          2u
-#define COLOR_AZUL           3u
 #define COLOR_AMARILLO       4u
 
 /////////////////////////////////
@@ -82,26 +79,26 @@ static void programar_timeout(uint32_t ms){
 	svc_alarma_activar(svc_alarma_codificar(false, ms, 0), s_ev_timeout, 0);
 }
 
-// envia s_pista; si la tira esta ocupada (envio SPI en curso) se reintenta en el siguiente tick
-static void enviar(void){
-	s_repintar = !drv_ledstrip_mostrar(s_pista);
-}
-
-// pintar la pista; se envia en el siguiente tick, asi como mucho hay un fotograma cada T_TICK_MS
+// pintar la pista
 static void pintar(void){
 	uint32_t i, j;
 	for (i = 0; i < s_num_leds; i++) s_pista[i] = COLOR_NEGRO;
 	for (j = 0; j < s_num_jugadores; j++){
 		if (s_jug[j].juega) s_pista[s_jug[j].pos] = (uint8_t)(j + 1u);
 	}
-	s_repintar = true;
+	(void)drv_ledstrip_mostrar(s_pista);
 }
 
 // pinta toda la pista del color que se le pase
 static void pintar_todo(uint8_t color){
 	uint32_t i;
 	for (i = 0; i < s_num_leds; i++) s_pista[i] = color;
-	enviar();
+	(void)drv_ledstrip_mostrar(s_pista);
+}
+
+// apaga la tira antes de dormir (se pasa a rt_GE_iniciar, yya que no s epuede pasar el pintar_todo(COLOR_NEGRO)
+static void apagar_tira(void){
+	pintar_todo(COLOR_NEGRO);
 }
 
 // pinta a los jugadores en la salida( al principio del juego)
@@ -111,7 +108,7 @@ static void pintar_jugadores(void){
 	for (j = 0; j < s_num_jugadores && j < s_num_leds; j++){
 		if (s_jug[j].juega) s_pista[j] = (uint8_t)(j + 1u);
 	}
-	enviar();
+	(void)drv_ledstrip_mostrar(s_pista);
 }
 
 // distancia total recorrida
@@ -186,7 +183,6 @@ static void entrar_e_cuenta_atras(void){
 static void entrar_e_carrera(void){
 	uint32_t j;
 	s_estado = e_carrera;
-	rt_estadisticas_reiniciar();             // metricas (RF5) de esta carrera
 	for (j = 0; j < s_num_jugadores; j++){
 		s_jug[j].pos = 0;
 		s_jug[j].vueltas = 0;
@@ -198,7 +194,6 @@ static void entrar_e_carrera(void){
 // pone la tira del color del ganador
 static void entrar_e_fin(uint32_t ganador){
 	s_estado = e_fin;
-	rt_estadisticas_cerrar();                // quedan en rt_estadisticas_ultimo
 	pintar_todo((uint8_t)(ganador + 1u));   // pinta todo del color del jugador
 	programar_timeout(T_FIN_MS);
 }
@@ -230,12 +225,13 @@ static void tick_carrera(void){
 	s_ticks_sin_pulsar++;
 	if (s_ticks_sin_pulsar >= (T_ABANDONO_MS / T_TICK_MS)){
 		entrar_e_fin(primer_coche());          // abandono > gana el que va primero
+		return;
 	}
+	pintar();
 }
 
 static void	juego_tratar(EVENTO_T id, uint32_t aux){
 	uint32_t j;					// indice del jugador
-	if (id == s_ev_tick && s_repintar) enviar();   // fotograma pendiente
 	switch (s_estado){
 	
 		case e_inicio:
@@ -282,11 +278,9 @@ static void	juego_tratar(EVENTO_T id, uint32_t aux){
 					if (s_jug[j].pos >= s_num_leds){      // vuelta completa
 						s_jug[j].pos = 0;
 						s_jug[j].vueltas++;
-					}
-					if (s_jug[j].vueltas >= VUELTAS_META){
-						entrar_e_fin(j);                  // el primero que llega gana
-					} else {
-						pintar();
+						if (s_jug[j].vueltas >= VUELTAS_META){
+							entrar_e_fin(j);                // el primero que llega gana
+						}
 					}
 				}
 			} else if (id == s_ev_tick){
@@ -307,8 +301,8 @@ static void	juego_tratar(EVENTO_T id, uint32_t aux){
 void app_p5_ejecutar(void){
 	uint32_t num_botones;
 	
-	// antes de dormir apaga la tira (espera a que el envio termine)
-	rt_GE_iniciar(drv_ledstrip_apagar);
+	// antes de dromir apaga los leds
+	rt_GE_iniciar(apagar_tira);
 	
 	// botones
 	s_ev_pulsar = svc_GE_reservar_ID();
@@ -325,12 +319,11 @@ void app_p5_ejecutar(void){
 	(void)svc_GE_suscribir(s_ev_timeout, PRIORIDAD_JUEGO, juego_tratar);
 	
 	// la tira de leds
-	s_num_leds = drv_ledstrip_iniciar(0, ev_VOID);   // nunca mas de DRV_LEDSTRIP_MAX_LEDS
+	s_num_leds = drv_ledstrip_iniciar(0, ev_VOID);
+	if (s_num_leds > PISTA_MAX){
+		s_num_leds = PISTA_MAX;
+	}
 	drv_ledstrip_brillo(BRILLO);
-	drv_ledstrip_paleta(COLOR_ROJO,     255,   0,   0);
-	drv_ledstrip_paleta(COLOR_VERDE,      0, 255,   0);
-	drv_ledstrip_paleta(COLOR_AZUL,       0,   0, 255);
-	drv_ledstrip_paleta(COLOR_AMARILLO, 255, 180,   0);
 	
 	
 	s_num_jugadores = (num_botones < MAX_JUGADORES) ? num_botones : MAX_JUGADORES;

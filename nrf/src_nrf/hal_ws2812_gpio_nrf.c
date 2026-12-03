@@ -30,8 +30,8 @@
 #define NOP8    NOP4 NOP4
 #define NOP16   NOP8 NOP8
 
-#define ESPERA_T0H()                          /*  0 NOPs */
-#define ESPERA_T1H()   NOP16 NOP8             /* 24 NOPs */
+#define ESPERA_T0H()             /* 12 NOPs */
+#define ESPERA_T1H()   NOP16 NOP8       /* 40 NOPs */
 #define ESPERA_T0L()   NOP16 NOP16            /* 32 NOPs */
 #define ESPERA_T1L()   NOP4                   /*  4 NOPs */
 

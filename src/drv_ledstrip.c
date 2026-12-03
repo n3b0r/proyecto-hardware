@@ -4,9 +4,6 @@
 #if !defined(LEDSTRIP_NUM_LEDS) || !defined(LEDSTRIP_PIN)
 	#error "Falta LEDSTRIP_NUM_LEDS o LEDSTRIP_PIN en el board_xxx.h de la placa"
 #endif
-#if LEDSTRIP_NUM_LEDS > DRV_LEDSTRIP_MAX_LEDS
-	#error "LEDSTRIP_NUM_LEDS mayor que DRV_LEDSTRIP_MAX_LEDS"
-#endif
 
 #ifdef DRV_LEDSTRIP_TEST
 	/* En el test el HAL se sustituye por una simulacion (drv_ledstrip_test.c) */
@@ -45,6 +42,7 @@ static uint8_t escalar(uint8_t c){
 }
 
 uint32_t drv_ledstrip_iniciar(drv_ledstrip_cb_t cb, EVENTO_T ev_fin){
+	uint8_t  apagada[LEDSTRIP_NUM_LEDS];
 	uint32_t i;
 
 	s_cb      = cb;
@@ -54,10 +52,15 @@ uint32_t drv_ledstrip_iniciar(drv_ledstrip_cb_t cb, EVENTO_T ev_fin){
 
 	for (i = 0; i < 256u; i++) poner_color((uint8_t)i, 0, 0, 0);
 	poner_color(COLOR_BLANCO, 255, 255, 255);
+	poner_color(1, 255,   0,   0);        /* rojo     */
+	poner_color(2,   0, 255,   0);        /* verde    */
+	poner_color(3,   0,   0, 255);        /* azul     */
+	poner_color(4, 255, 180,   0);        /* amarillo */
 
 	WS_INICIAR(LEDSTRIP_PIN, fin_envio);
 
-	drv_ledstrip_apagar();
+	for (i = 0; i < LEDSTRIP_NUM_LEDS; i++) apagada[i] = COLOR_NEGRO;
+	(void)drv_ledstrip_mostrar(apagada);
 	return LEDSTRIP_NUM_LEDS;
 }
 
@@ -85,13 +88,4 @@ bool drv_ledstrip_mostrar(const uint8_t *indices){
 	s_ocupado = true;                 /* antes de enviar: con GPIO fin_envio llega ya */
 	WS_ENVIAR(s_fb, LEDSTRIP_NUM_LEDS * 3u);
 	return true;
-}
-
-void drv_ledstrip_apagar(void){
-	uint8_t  apagada[LEDSTRIP_NUM_LEDS];
-	uint32_t i;
-
-	for (i = 0; i < LEDSTRIP_NUM_LEDS; i++) apagada[i] = COLOR_NEGRO;
-	while (!drv_ledstrip_mostrar(apagada)) { }    /* espera al envio en curso */
-	while (s_ocupado) { }                         /* y a que este salga entero */
 }
