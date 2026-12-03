@@ -23,7 +23,6 @@
 #define SPI_BIT_0     0xE0u          // un 0 del WS2812
 #define SPI_BIT_1     0xFCu          // un 1 del WS2812
 #define RESET_BYTES   300u           // 300 x 1 us a 0 = reset
-#define SCK_LIBRE     27u            // 31, 30, 29 y 28 son los monitores
 #define BUF_BYTES     (LEDSTRIP_NUM_LEDS * 24u + RESET_BYTES) // 24 bits por led, 1 byte por bit
 
 // Buffer que lee EasyDMA. Tiene que estar en RAM (EasyDMA no lee de flash),
@@ -39,7 +38,7 @@ void hal_ws2812_iniciar(HAL_GPIO_PIN_T pin, hal_ws2812_cb_t cb_fin){
 	hal_gpio_escribir(pin, 0);
 
 	NRF_SPIM2->PSEL.MOSI  = pin;
-	NRF_SPIM2->PSEL.SCK   = SCK_LIBRE;
+	NRF_SPIM2->PSEL.SCK   = LEDSTRIP_SCK_PIN;
 	NRF_SPIM2->PSEL.MISO  = 0xFFFFFFFFu;     // no se recibe nada
 	NRF_SPIM2->FREQUENCY  = SPIM_FREQUENCY_FREQUENCY_M8;
 	NRF_SPIM2->CONFIG     = 0;               // MSB primero, modo 0 

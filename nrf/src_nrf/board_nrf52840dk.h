@@ -43,7 +43,9 @@
 #define MONITOR_LIST {MONITOR1, MONITOR2, MONITOR3, MONITOR4}
 
 // TIRA DE LEDS WS2812B
+#define LEDSTRIP_USA_SPI   1      // 1: SPI + EasyDMA (hal_ws2812_spi_nrf), 0: GPIO bit-banging (hal_ws2812_gpio_nrf)
 #define LEDSTRIP_PIN       NRF_GPIO_PIN_MAP(0,4)
+#define LEDSTRIP_SCK_PIN   NRF_GPIO_PIN_MAP(0,27)  // el SPI necesita un SCK aunque la tira no lo use: pin libre
 //#define LEDSTRIP_NUM_LEDS  5      // tira de leds de la placa
 //#define LEDSTRIP_NUM_LEDS  81     // maqueta mas pequeña
 #define LEDSTRIP_NUM_LEDS  162			// maqueta grande

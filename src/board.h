@@ -5,7 +5,6 @@
 
 #ifndef BOARD
 #define BOARD
-#define LEDSTRIP_USA_SPI
 
 #if defined (LPC2105_simulador)
 	#include "board_lpc.h"

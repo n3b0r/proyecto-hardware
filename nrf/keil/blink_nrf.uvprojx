@@ -627,6 +627,26 @@
               <FileType>5</FileType>
               <FilePath>..\..\src\rt_fifo.h</FilePath>
             </File>
+            <File>
+              <FileName>drv_ledstrip.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_ledstrip.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_ledstrip.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\drv_ledstrip.h</FilePath>
+            </File>
+            <File>
+              <FileName>drv_ledstrip_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\src\drv_ledstrip_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_ws2812.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\src\hal_ws2812.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -783,6 +803,16 @@
               <FileName>hal_consumo_nrf.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src_nrf\hal_consumo_nrf.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_ws2812_gpio_nrf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_nrf\hal_ws2812_gpio_nrf.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_ws2812_spi_nrf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src_nrf\hal_ws2812_spi_nrf.c</FilePath>
             </File>
           </Files>
         </Group>
