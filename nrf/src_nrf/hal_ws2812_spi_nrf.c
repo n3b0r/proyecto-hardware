@@ -18,6 +18,8 @@
 #include "hal_ws2812.h"
 #include "board.h"
 
+#if LEDSTRIP_USA_SPI      // este HAL solo si board.h elige SPI
+
 #define SPI_BIT_0     0xE0u          // un 0 del WS2812
 #define SPI_BIT_1     0xFCu          // un 1 del WS2812
 #define RESET_BYTES   300u           // 300 x 1 us a 0 = reset
@@ -77,3 +79,7 @@ void SPIM2_SPIS2_SPI2_IRQHandler(void){
 		if (s_cb_fin != 0) s_cb_fin();
 	}
 }
+
+#else
+typedef int hal_ws2812_spi_vacio_t;    // evita el aviso de fichero vacio
+#endif

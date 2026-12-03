@@ -22,6 +22,9 @@
 #include "nrf.h"
 #include "hal_ws2812.h"
 #include "hal_sc.h"
+#include "board.h"
+
+#if !LEDSTRIP_USA_SPI     // este HAL solo si board.h elige GPIO
 
 #define NOP4    __NOP(); __NOP(); __NOP(); __NOP();
 #define NOP8    NOP4 NOP4
@@ -68,3 +71,6 @@ void hal_ws2812_enviar(const uint8_t *grb, uint32_t num_bytes){
 	for (k = 0; k < VUELTAS_RESET; k++) { __NOP(); }
 	if (s_cb_fin != 0) s_cb_fin();
 }
+#else
+typedef int hal_ws2812_gpio_vacio_t;   // evita el aviso de fichero vacio
+#endif
